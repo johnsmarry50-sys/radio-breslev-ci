@@ -128,7 +128,7 @@ fun App(hub: PlayerHub) {
 
                 var lastCategory by remember { mutableStateOf<Category?>(null) }
                 nav.category?.let { lastCategory = it }
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = nav.category != null,
                     enter = slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)),
                     exit = slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)),
@@ -138,7 +138,7 @@ fun App(hub: PlayerHub) {
 
                 var lastRef by rememberSaveable { mutableStateOf("") }
                 nav.reader?.let { lastRef = it }
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = nav.reader != null,
                     enter = slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)),
                     exit = slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)),

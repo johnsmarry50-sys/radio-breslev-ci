@@ -44,6 +44,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -265,14 +270,12 @@ private fun FamilyTile(modifier: Modifier, title: String, text: String, image: I
 /** Petites barres animées « en cours de lecture ». */
 @Composable
 fun EqBars(active: Boolean) {
-    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "eq")
+    val t = rememberInfiniteTransition(label = "eq")
     val h = listOf(0, 300, 600).map { delayMs ->
         t.animateFloat(
-            initialValue = 0.25f, targetValue = 1f,
-            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                androidx.compose.animation.core.tween(520, delayMillis = delayMs),
-                androidx.compose.animation.core.RepeatMode.Reverse,
-            ),
+            initialValue = 0.25f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(520, delayMillis = delayMs), RepeatMode.Reverse),
             label = "bar",
         )
     }

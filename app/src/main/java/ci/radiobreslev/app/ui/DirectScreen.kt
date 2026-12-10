@@ -122,7 +122,7 @@ fun DirectScreen(hub: PlayerHub, nav: Nav) {
                     ) {
                         track?.let { if (Prefs.toggleLike(it)) toast(context, "Ajouté à vos titres aimés") }
                     }
-                    PlayButton3D(playing = hub.isPlaying, busy = hub.busy, size = 88.dp) { hub.toggle() }
+                    PlayButton3D(playing = hub.isPlaying && !hub.musicMode, busy = hub.busy && !hub.musicMode, size = 88.dp) { hub.toggleLive() }
                     RoundAction(Icons.Rounded.GraphicEq, "Égaliseur") { nav.sheet = "eq" }
                     RoundAction(Icons.Rounded.IosShare, "Partager") { shareText(context, Links.SHARE_TEXT) }
                 }
@@ -135,6 +135,9 @@ fun DirectScreen(hub: PlayerHub, nav: Nav) {
                 )
             }
         }
+
+        item { SongsCard(hub, nav) }
+        item { WeekCard(nav, Modifier.padding(top = 8.dp)) }
 
         if (Radio.history.isNotEmpty()) {
             item { SectionTitle("Passés à l’antenne", Modifier.padding(horizontal = 20.dp)) }

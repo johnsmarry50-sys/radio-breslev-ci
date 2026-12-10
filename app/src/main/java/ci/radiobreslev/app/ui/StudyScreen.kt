@@ -219,6 +219,14 @@ fun StudyScreen(nav: Nav) {
             ) { openUrl(context, Links.BETH, true) }
         }
 
+        item {
+            BethCard(
+                title = "Bibliothèque hors ligne",
+                text = "Torah avec Rachi, Prophètes et Écrits en français, Michna, sidour : dans le téléphone, sans Internet.",
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp),
+            ) { nav.stack.push(Page.LibraryHome) }
+        }
+
         item { SectionTitle("Programme du jour", Modifier.padding(horizontal = 20.dp)) }
         val cal = calendar
         when {
@@ -250,6 +258,13 @@ fun StudyScreen(nav: Nav) {
         item { SectionTitle("Rabbi Na’hman de Breslev", Modifier.padding(horizontal = 20.dp)) }
         item {
             CoverFlow(Catalog.breslev.books, itemWidth = 136.dp) { b -> Book3D(b, onClick = { nav.book = b }) }
+        }
+        item {
+            BethCard(
+                title = "Les 13 contes de Rabbi Na’hman, expliqués",
+                text = "Le conte, les notes de Rabbi Nathan, des clés de lecture et une mission pour la semaine.",
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp),
+            ) { nav.stack.push(Page.NahmanHome) }
         }
 
         Prefs.history.firstOrNull()?.let { last ->

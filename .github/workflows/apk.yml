@@ -2,7 +2,7 @@ name: Construire l'APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'natif-*']
 permissions:
   contents: write
 jobs:
@@ -17,28 +17,42 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      # Clé de test gardée d'une compilation à l'autre : les APK de test se mettent à jour sans désinstaller.
+      - name: Clé de test (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: cle-de-test-radio-breslev-v1
       - name: Clé de signature (secrets du dépôt)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > radio-breslev-ci.jks
-            printf 'storeFile=radio-breslev-ci.jks\nstorePassword=%s\nkeyAlias=radiobreslevci\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > keystore.properties
+            ALIAS="${KEY_ALIAS:-radiobreslevci}"
+            KPASS="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            printf 'storeFile=radio-breslev-ci.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$ALIAS" "$KPASS" > keystore.properties
             echo "APK signé avec la clé Radio Breslev CI"
           else
-            echo "Pas de clé dans les secrets : APK signé avec une clé de test"
+            echo "Pas de clé dans les secrets : APK signé avec la clé de test"
           fi
       - name: Compiler
         env:
           GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
         run: gradle assembleRelease --stacktrace
-      - run: cp app/build/outputs/apk/release/app-release.apk Radio-Breslev-CI-3.0.apk
+      - run: cp app/build/outputs/apk/release/app-release.apk Radio-Breslev-CI-4.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Radio-Breslev-CI
-          path: Radio-Breslev-CI-3.0.apk
+          path: Radio-Breslev-CI-4.0.apk
       - name: Publier l'APK
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v3.0-build${{ github.run_number }}" Radio-Breslev-CI-3.0.apk --title "Radio Breslev Côte d'Ivoire 3.0 (build ${{ github.run_number }})" --notes "Fichier APK à installer sur Android."
+        run: |
+          gh release create "v4.0-build${{ github.run_number }}" Radio-Breslev-CI-4.0.apk \
+            --title "Radio Breslev Côte d'Ivoire 4.0 native (build ${{ github.run_number }})" \
+            --notes "Application 100 % native (Kotlin + Jetpack Compose). Fichier APK à installer sur Android."

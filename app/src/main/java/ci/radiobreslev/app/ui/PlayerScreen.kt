@@ -130,7 +130,7 @@ fun PlayerScreen(hub: PlayerHub, nav: Nav) {
                 RoundAction(if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "J’aime", active = liked, tint = if (liked) C.Heart else C.Ink) {
                     track?.let { if (Prefs.toggleLike(it)) toast(context, "Ajouté à vos titres aimés") }
                 }
-                PlayButton3D(playing = hub.isPlaying, busy = hub.busy, size = 92.dp) { hub.toggle() }
+                PlayButton3D(playing = hub.isPlaying && !hub.musicMode, busy = hub.busy && !hub.musicMode, size = 92.dp) { hub.toggleLive() }
                 RoundAction(Icons.Rounded.GraphicEq, "Égaliseur") { nav.sheet = "eq" }
                 RoundAction(Icons.AutoMirrored.Rounded.Send, "Envoyer l’application") { scope.launch { shareApk(context) } }
             }

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.LocalLibrary
 import androidx.compose.material.icons.rounded.Radio
+import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -68,8 +69,9 @@ import kotlinx.coroutines.launch
 
 enum class Tab(val label: String, val icon: ImageVector) {
     Direct("Direct", Icons.Rounded.Radio),
+    Pray("Prier", Icons.Rounded.WbTwilight),
     Study("Étudier", Icons.Rounded.AutoStories),
-    Library("Bibliothèque", Icons.Rounded.LocalLibrary),
+    Library("Livres", Icons.Rounded.LocalLibrary),
     More("Plus", Icons.Rounded.Apps),
 }
 
@@ -81,6 +83,8 @@ class Nav {
     var book by mutableStateOf<Book?>(null)
     var player by mutableStateOf(false)
     var sheet by mutableStateOf<String?>(null)
+    /** Rubriques ouvertes au-dessus des onglets (sidour, musique, calendrier…). */
+    val stack = PageStack()
 
     fun open(ref: String) { book = null; reader = ref }
 }
@@ -105,8 +109,9 @@ fun App(hub: PlayerHub) {
     BackHandler(enabled = nav.player) { nav.player = false }
     BackHandler(enabled = !nav.player && nav.reader != null) { nav.reader = null }
     BackHandler(enabled = !nav.player && nav.reader == null && nav.category != null) { nav.category = null }
-    BackHandler(enabled = !nav.player && nav.reader == null && nav.category == null && nav.tab != Tab.Direct) { nav.tab = Tab.Direct }
-    BackHandler(enabled = !nav.player && nav.reader == null && nav.category == null && nav.tab == Tab.Direct) {
+    BackHandler(enabled = !nav.player && nav.reader == null && nav.category == null && nav.stack.pages.isNotEmpty()) { nav.stack.pop() }
+    BackHandler(enabled = !nav.player && nav.reader == null && nav.category == null && nav.stack.pages.isEmpty() && nav.tab != Tab.Direct) { nav.tab = Tab.Direct }
+    BackHandler(enabled = !nav.player && nav.reader == null && nav.category == null && nav.stack.pages.isEmpty() && nav.tab == Tab.Direct) {
         (context as? Activity)?.moveTaskToBack(true)
     }
 
@@ -120,11 +125,14 @@ fun App(hub: PlayerHub) {
                 ) { tab ->
                     when (tab) {
                         Tab.Direct -> DirectScreen(hub, nav)
+                        Tab.Pray -> PrayScreen(nav)
                         Tab.Study -> StudyScreen(nav)
                         Tab.Library -> LibraryScreen(nav)
                         Tab.More -> MoreScreen(nav)
                     }
                 }
+
+                PageHost(nav, hub)
 
                 var lastCategory by remember { mutableStateOf<Category?>(null) }
                 nav.category?.let { lastCategory = it }
@@ -148,11 +156,14 @@ fun App(hub: PlayerHub) {
             }
 
             AnimatedVisibility(
-                visible = nav.tab != Tab.Direct || nav.reader != null || nav.category != null,
+                visible = (nav.tab != Tab.Direct || nav.reader != null || nav.category != null || nav.stack.pages.isNotEmpty() || hub.musicMode) &&
+                    nav.stack.pages.lastOrNull() != Page.Songs,
                 enter = slideInVertically(tween(260)) { it } + fadeIn(),
                 exit = slideOutVertically(tween(200)) { it } + fadeOut(),
             ) {
-                MiniPlayer(hub) { nav.player = true }
+                MiniPlayer(hub) {
+                    if (hub.musicMode) { nav.reader = null; nav.category = null; nav.stack.push(Page.Songs) } else nav.player = true
+                }
             }
             BottomBar(nav)
         }
@@ -204,6 +215,7 @@ private fun BottomBar(nav: Nav) {
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
                             nav.reader = null
                             nav.category = null
+                            nav.stack.clear()
                             nav.tab = t
                         },
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -226,6 +238,7 @@ private fun BottomBar(nav: Nav) {
 @Composable
 private fun MiniPlayer(hub: PlayerHub, onOpen: () -> Unit) {
     val track = Radio.now
+    val song = hub.song
     Row(
         Modifier
             .fillMaxWidth()
@@ -242,20 +255,20 @@ private fun MiniPlayer(hub: PlayerHub, onOpen: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             CoverImage(
-                track?.cover ?: Radio.STATION_COVER,
+                song?.cover ?: track?.cover ?: Radio.STATION_COVER,
                 Modifier.size(48.dp).shadow(8.dp, RoundedCornerShape(12.dp)).clip(RoundedCornerShape(12.dp)),
             )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    track?.title?.ifBlank { null } ?: Radio.STATION,
+                    song?.title ?: track?.title?.ifBlank { null } ?: Radio.STATION,
                     color = C.Ink, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     EqBars(hub.isPlaying)
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        track?.artist?.ifBlank { null } ?: "En direct",
+                        song?.artist ?: track?.artist?.ifBlank { null } ?: "En direct",
                         color = C.Gold, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 }

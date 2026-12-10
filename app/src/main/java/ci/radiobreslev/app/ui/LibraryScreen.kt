@@ -163,6 +163,16 @@ fun LibraryScreen(nav: Nav) {
             }
         }
 
+        item { SectionTitle("Sans Internet", Modifier.padding(horizontal = 20.dp)) }
+        tileGrid(
+            listOf(
+                TileSpec("Torah et Rachi", "Les 54 parachiot, montée par montée", sectionIcon("torah"), sectionTint("torah")) { nav.stack.push(Page.LibrarySection("torah")) },
+                TileSpec("Tehilim", "Les 150 psaumes, avec le français", sectionIcon("ketouvim"), sectionTint("ketouvim")) { nav.stack.push(Page.LibraryBook("ketouvim", "k-psaumes")) },
+                TileSpec("Toute la bibliothèque", "Prophètes, Écrits, Michna, sidour", sectionIcon(""), sectionTint("neviim")) { nav.stack.push(Page.LibraryHome) },
+                TileSpec("Sidour mot à mot", "Hébreu, phonétique et français", sectionIcon("sidour"), sectionTint("sidour")) { nav.stack.push(Page.SidourHome) },
+            )
+        )
+
         item { SectionTitle("Catalogue", Modifier.padding(horizontal = 20.dp)) }
         items(Catalog.categories.chunked(2)) { row ->
             Row(

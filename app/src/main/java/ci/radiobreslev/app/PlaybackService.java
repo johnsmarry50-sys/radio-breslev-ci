@@ -32,6 +32,8 @@ import androidx.media3.session.MediaSessionService;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -48,6 +50,8 @@ public class PlaybackService extends MediaSessionService {
     public volatile int retry;
     /** Heure (System.currentTimeMillis) de l’arrêt programmé, 0 si aucun minuteur. */
     public volatile long sleepAt;
+    /** Vrai quand le lecteur joue les chants de la bibliothèque musicale (et non le direct). */
+    public volatile boolean music;
 
     private static final int[] SEEK_COMMANDS = {
             Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
@@ -168,6 +172,7 @@ public class PlaybackService extends MediaSessionService {
                 resolving = false;
                 if (exo == null) return;
                 if (url != null) streamUrl = url;
+                if (music) return;
                 if (streamUrl == null) {
                     if (exo.getPlayWhenReady()) scheduleRetry();
                     return;
@@ -211,6 +216,15 @@ public class PlaybackService extends MediaSessionService {
     private final Player.Listener listener = new Player.Listener() {
         @Override
         public void onPlayerError(@NonNull PlaybackException error) {
+            if (music) {
+                // Chant illisible : on passe au suivant.
+                if (exo != null && exo.hasNextMediaItem()) {
+                    exo.seekToNextMediaItem();
+                    exo.prepare();
+                    exo.play();
+                }
+                return;
+            }
             if (exo != null && exo.getPlayWhenReady()) scheduleRetry();
         }
 
@@ -226,7 +240,7 @@ public class PlaybackService extends MediaSessionService {
             if (isPlaying) {
                 retry = 0;
                 main.removeCallbacks(retryRun);
-                main.post(pollRun);
+                if (!music) main.post(pollRun);
             }
         }
 
@@ -245,18 +259,20 @@ public class PlaybackService extends MediaSessionService {
 
         @Override
         public void play() {
-            startLive();
+            if (music) super.play();
+            else startLive();
         }
 
         @Override
         public void setPlayWhenReady(boolean playWhenReady) {
-            if (playWhenReady) startLive();
+            if (music) super.setPlayWhenReady(playWhenReady);
+            else if (playWhenReady) startLive();
             else pause();
         }
 
         @Override
         public void prepare() {
-            if (exo.getMediaItemCount() == 0) resolve();
+            if (!music && exo.getMediaItemCount() == 0) resolve();
             else super.prepare();
         }
 
@@ -270,11 +286,13 @@ public class PlaybackService extends MediaSessionService {
         @NonNull
         @Override
         public Player.Commands getAvailableCommands() {
+            if (music) return super.getAvailableCommands();
             return super.getAvailableCommands().buildUpon().removeAll(SEEK_COMMANDS).build();
         }
 
         @Override
         public boolean isCommandAvailable(int command) {
+            if (music) return super.isCommandAvailable(command);
             for (int c : SEEK_COMMANDS) if (c == command) return false;
             return super.isCommandAvailable(command);
         }
@@ -304,6 +322,7 @@ public class PlaybackService extends MediaSessionService {
     }
 
     private void updateMetadata(String title, String artist, String cover) {
+        if (music) return;
         String key = title + "|" + artist + "|" + cover;
         if (exo == null || key.equals(lastTrackKey) || exo.getMediaItemCount() == 0) return;
         lastTrackKey = key;
@@ -317,6 +336,54 @@ public class PlaybackService extends MediaSessionService {
         meta = b.build();
         MediaItem current = exo.getCurrentMediaItem();
         if (current != null) exo.replaceMediaItem(0, current.buildUpon().setMediaMetadata(meta).build());
+    }
+
+    /* ------------------------------------------------- chants (musique) */
+
+    /**
+     * Joue une liste de chants à partir de {@code index}. Chaque élément : adresse, titre, artiste, pochette.
+     * Le direct s’arrête ; {@link #backToLive()} le reprend.
+     */
+    public void playMusic(String[][] songs, int index) {
+        if (exo == null || songs == null || songs.length == 0) return;
+        music = true;
+        retry = 0;
+        main.removeCallbacks(retryRun);
+        main.removeCallbacks(pollRun);
+        String album = getString(R.string.app_name);
+        List<MediaItem> items = new ArrayList<>();
+        for (int i = 0; i < songs.length; i++) {
+            String[] s = songs[i];
+            MediaMetadata.Builder m = new MediaMetadata.Builder()
+                    .setTitle(s[1])
+                    .setArtist(s[2])
+                    .setAlbumTitle(album);
+            if (s.length > 3 && s[3] != null && !s[3].isEmpty()) m.setArtworkUri(Uri.parse(s[3]));
+            items.add(new MediaItem.Builder()
+                    .setUri(s[0])
+                    .setMediaId("chant:" + i)
+                    .setMediaMetadata(m.build())
+                    .build());
+        }
+        exo.setRepeatMode(Player.REPEAT_MODE_ALL);
+        exo.setMediaItems(items, Math.max(0, Math.min(index, items.size() - 1)), 0L);
+        exo.prepare();
+        exo.play();
+    }
+
+    /** Quitte les chants et relance le direct. */
+    public void backToLive() {
+        if (exo == null) return;
+        boolean was = music;
+        music = false;
+        lastTrackKey = "";
+        if (was) {
+            exo.stop();
+            exo.clearMediaItems();
+            exo.setRepeatMode(Player.REPEAT_MODE_OFF);
+            if (streamUrl != null) exo.setMediaItem(buildItem());
+        }
+        startLive();
     }
 
     /* ------------------------------------------------------ minuteur */

@@ -7,6 +7,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import ci.radiobreslev.app.data.Http
+import ci.radiobreslev.app.data.Local
+import ci.radiobreslev.app.data.Store
 import ci.radiobreslev.app.data.Prefs
 import ci.radiobreslev.app.player.PlayerHub
 import ci.radiobreslev.app.ui.App
@@ -29,6 +31,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Http.init(applicationContext)
         Prefs.init(applicationContext)
+        Store.init(applicationContext)
+        Local.init(applicationContext)
         // Pochettes RadioKing : chargement par le même client réseau que l’application, avec cache.
         SingletonImageLoader.setSafe { ctx ->
             ImageLoader.Builder(ctx)

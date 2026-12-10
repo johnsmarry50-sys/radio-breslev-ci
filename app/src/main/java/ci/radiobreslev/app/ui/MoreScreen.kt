@@ -56,6 +56,8 @@ fun MoreScreen(nav: Nav) {
     val scope = rememberCoroutineScope()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 28.dp)) {
         item { PageHeader("Plus") }
+        item { SectionTitle("Rubriques", Modifier.padding(horizontal = 20.dp).padding(top = 0.dp)) }
+        tileGrid(moreTiles(nav))
 
         item {
             Card3D(

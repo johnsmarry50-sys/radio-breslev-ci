@@ -28,7 +28,7 @@ object Http {
             .addInterceptor { chain ->
                 chain.proceed(
                     chain.request().newBuilder()
-                        .header("User-Agent", "RadioBreslevCI/3.0 (Android)")
+                        .header("User-Agent", "RadioBreslevCI/4.0 (Android)")
                         .build()
                 )
             }

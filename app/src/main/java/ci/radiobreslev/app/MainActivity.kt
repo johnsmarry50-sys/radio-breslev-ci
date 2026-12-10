@@ -11,6 +11,10 @@ import ci.radiobreslev.app.data.Prefs
 import ci.radiobreslev.app.player.PlayerHub
 import ci.radiobreslev.app.ui.App
 import ci.radiobreslev.app.ui.RadioTheme
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.crossfade
 
 /** Application native (Jetpack Compose) : la radio joue dans PlaybackService, même écran éteint. */
 class MainActivity : ComponentActivity() {
@@ -25,6 +29,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Http.init(applicationContext)
         Prefs.init(applicationContext)
+        // Pochettes RadioKing : chargement par le même client réseau que l’application, avec cache.
+        SingletonImageLoader.setSafe { ctx ->
+            ImageLoader.Builder(ctx)
+                .components { add(OkHttpNetworkFetcherFactory(Http.client)) }
+                .crossfade(true)
+                .build()
+        }
         hub = PlayerHub(this)
         setContent {
             RadioTheme {

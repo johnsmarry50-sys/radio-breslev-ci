@@ -10,7 +10,7 @@ final class Config {
     /** Titre en cours de diffusion (titre, artiste, pochette, début et fin). */
     static final String TRACK_CURRENT = "https://api.radioking.io/widget/radio/breslev-cote-divoire/track/current";
 
-    static final String USER_AGENT = "RadioBreslevCI/2.0 (Android)";
+    static final String USER_AGENT = "RadioBreslevCI/3.0 (Android)";
 
     /** Seuls ces serveurs peuvent être appelés par l’interface à travers le pont natif. */
     private static final String[] FETCH_HOSTS = {"www.sefaria.org", "sefaria.org", "api.radioking.io"};

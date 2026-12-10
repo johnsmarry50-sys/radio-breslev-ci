@@ -1,11 +1,17 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
-// Clé de signature : créer keystore.properties à la racine (voir LISEZMOI.md).
+// Clé de signature : fichier keystore.properties à la racine (créé par GitHub à partir des secrets).
 def keystoreFile = rootProject.file('keystore.properties')
 def keystore = new Properties()
 if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+
+// Clé facultative de l'API Google Cloud Translation (secret GOOGLE_TRANSLATE_KEY).
+// Sans clé, la traduction Google se fait sur le téléphone (ML Kit).
+def translateKey = System.getenv('GOOGLE_TRANSLATE_KEY') ?: ''
 
 android {
     namespace 'ci.radiobreslev.app'
@@ -15,8 +21,9 @@ android {
         applicationId 'ci.radiobreslev.cotedivoire'
         minSdk 24
         targetSdk 35
-        versionCode 127
-        versionName '2.0'
+        versionCode 130
+        versionName '3.0'
+        buildConfigField 'String', 'TRANSLATE_KEY', "\"${translateKey}\""
     }
 
     signingConfigs {
@@ -32,14 +39,26 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
     }
 
     lint {
@@ -49,11 +68,30 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.3'
+
+    implementation platform('androidx.compose:compose-bom:2024.12.01')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.animation:animation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.activity:activity-compose:1.9.3'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.8.7'
+    implementation 'androidx.core:core-ktx:1.13.1'
+
     implementation 'androidx.media3:media3-exoplayer:1.5.1'
     implementation 'androidx.media3:media3-session:1.5.1'
-    implementation 'androidx.activity:activity:1.9.3'
-    implementation 'androidx.core:core:1.13.1'
-    implementation 'androidx.webkit:webkit:1.12.1'
     implementation 'androidx.browser:browser:1.8.0'
     implementation 'androidx.annotation:annotation-experimental:1.4.1'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0'
+
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'io.coil-kt.coil3:coil-compose:3.0.4'
+    implementation 'io.coil-kt.coil3:coil-network-okhttp:3.0.4'
+
+    implementation 'com.google.mlkit:translate:17.0.3'
 }

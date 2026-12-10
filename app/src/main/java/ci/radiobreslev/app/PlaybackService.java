@@ -42,12 +42,12 @@ import java.util.concurrent.Executors;
 @OptIn(markerClass = UnstableApi.class)
 public class PlaybackService extends MediaSessionService {
 
-    static volatile PlaybackService instance;
+    public static volatile PlaybackService instance;
 
     /** Nombre d’essais de reconnexion en cours (0 quand tout va bien). */
-    volatile int retry;
+    public volatile int retry;
     /** Heure (System.currentTimeMillis) de l’arrêt programmé, 0 si aucun minuteur. */
-    volatile long sleepAt;
+    public volatile long sleepAt;
 
     private static final int[] SEEK_COMMANDS = {
             Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
@@ -297,7 +297,7 @@ public class PlaybackService extends MediaSessionService {
             JSONObject j = new JSONObject(r.body);
             final String title = j.optString("title", "");
             final String artist = j.optString("artist", "");
-            final String cover = j.optBoolean("default_cover", true) ? "" : j.optString("cover", "");
+            final String cover = j.optString("cover", ""); // pochette envoyée par RadioKing (avec la flamme par défaut)
             main.post(() -> updateMetadata(title, artist, cover));
         } catch (Exception ignored) {
         }
@@ -345,7 +345,7 @@ public class PlaybackService extends MediaSessionService {
     };
 
     /** Arrête la radio dans {@code minutes} minutes (fondu sur les 10 dernières secondes) ; 0 annule. */
-    void setSleep(int minutes) {
+    public void setSleep(int minutes) {
         main.removeCallbacks(sleepRun);
         main.removeCallbacks(fadeRun);
         fadeVolume = 1f;
@@ -402,7 +402,7 @@ public class PlaybackService extends MediaSessionService {
         }
     }
 
-    String eqJson() {
+    public String eqJson() {
         try {
             ensureEq();
             JSONObject o = new JSONObject();
@@ -420,7 +420,7 @@ public class PlaybackService extends MediaSessionService {
         }
     }
 
-    void setEq(int preset) {
+    public void setEq(int preset) {
         prefs().edit().putInt("eq", preset).apply();
         applyEq();
     }

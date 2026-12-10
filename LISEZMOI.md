@@ -1,7 +1,7 @@
-# Radio Breslev Côte d’Ivoire — application Android 4.0 (native)
+# Radio Breslev Côte d’Ivoire — application Android 4.1 (native)
 
 Application 100 % native, écrite en **Kotlin + Jetpack Compose**, sans WebView.
-Elle remplace l’application WebView 81 (`ci.breslev.radio`) : même identifiant, numéro de version plus grand (23000).
+Elle remplace l’application WebView 81 (`ci.breslev.radio`) : même identifiant, numéro de version plus grand (23010).
 
 La radio et les chants sont joués par un service Android (Media3) : écoute en arrière-plan, notification et écran verrouillé, Bluetooth, reconnexion automatique, minuteur avec fondu, égaliseur.
 
@@ -9,11 +9,11 @@ La radio et les chants sont joués par un service Android (Media3) : écoute en 
 
 | Onglet | Contenu |
 |---|---|
-| Direct | Le direct RadioKing (pochette 3D, titre en cours, minuteur, égaliseur, j’aime, partage), titres passés à l’antenne, **la musique de la radio**, la parasha et les horaires du Chabbat de la semaine |
-| Prier | Date hébraïque, horaires du jour, **Sidour complet mot à mot**, **Tikoun Haklali**, Tehilim, bénédictions, horaires et Chabbat, calendrier juif, vie juive au quotidien |
+| Direct | Le direct RadioKing (pochette 3D, titre en cours, minuteur, égaliseur, j’aime, partage), **ce qui passe à l’antenne et ensuite**, titres passés à l’antenne, **la musique de la radio**, la parasha et les horaires du Chabbat de la semaine |
+| Prier | Date hébraïque, horaires du jour, **Sidour complet mot à mot**, **Tikoun Haklali**, Tehilim, bénédictions, horaires et Chabbat, calendrier juif, **rappels de prière**, **question au Rav**, vie juive au quotidien |
 | Étudier | Études du jour (Sefaria, Beth HaMidrash), recherche, étagère de Rabbi Na’hman, **bibliothèque hors ligne**, **les 13 contes expliqués** |
 | Livres | **Bibliothèque sans Internet** (Torah avec Rachi, Tehilim, Prophètes, Écrits, Michna, sidour), catalogue en ligne, « Ma bibliothèque » |
-| Plus | Rubriques (musique, jeux, Rabbi Na’hman, vie juive, bibliothèque, calendrier, mes notes, émissions), dons, communauté, partage, réglages |
+| Plus | Rubriques (musique, jeux, Rabbi Na’hman, vie juive, bibliothèque, calendrier, mes notes, émissions et programme, **réveil radio**, question au Rav, **sommeil**, **sport**), dons, communauté, partage, réglages |
 
 ### Rubriques reprises de l’application WebView
 
@@ -26,7 +26,15 @@ Les données de l’application d’origine sont livrées dans l’APK (dossier 
 - **Jeux** (`assets/data/jeux.json`) : 419 questions en 6 thèmes, l’Alef-Beth et les voyelles.
 - **Rabbi Na’hman** (`contes.json`), **vie juive** (`vie.json`), citations et émissions (`core.json`), **Tikoun Haklali** (`tikoun.json`).
 
-Pas encore repris : l’assistant, l’écriture à la radio (compte Google), la question au Rav, le réveil radio, le podomètre et les rappels de prière.
+### Fonctions du téléphone (4.1)
+
+- **Réveil radio** : alarme exacte du téléphone ; le direct joue en son d’alarme et monte doucement. Si la radio est fermée (Chabbat du vendredi 12 h au dimanche 1 h, chaque nuit de minuit à 1 h, heure d’Abidjan) ou sans Internet, la sonnerie d’alarme du téléphone retentit. Écran par-dessus le verrouillage, « 10 minutes de plus », jours de la semaine, essai en 1 minute.
+- **Rappels de prière** : Cha’harit (lever du soleil), Min’ha (30 minutes avant le coucher), Arvit (sortie des étoiles) et allumage du Chabbat, pour la ville choisie, à l’heure ou 5 à 30 minutes avant ; sans son pendant le Chabbat. Reprogrammés après un redémarrage.
+- **Programme de l’antenne** : ce qui passe maintenant et ensuite, programme du jour et de la semaine (heure d’Abidjan, avec l’heure locale si elle diffère).
+- **Question au Rav** : les questions publiées par les auditeurs et leurs réponses (base Firebase de la radio, lecture publique) ; une nouvelle question part sur WhatsApp.
+- **Sommeil** (mode nuit, radio pour s’endormir, mes nuits) et **sport** (podomètre, chronomètre, intervalles) : tout reste dans le téléphone.
+
+Pas encore repris : l’assistant (ses réponses décrivent l’interface de l’ancienne application), l’écriture à la radio et la publication de questions avec un compte Google, les infos réservées aux membres et la météo (service de la radio).
 
 ### Traduction Google
 

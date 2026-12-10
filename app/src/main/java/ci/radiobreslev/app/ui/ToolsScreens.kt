@@ -208,7 +208,7 @@ fun WakeSettingsScreen(nav: Nav) {
                     toast(context, "Le réveil va sonner dans une minute")
                 }
                 if (WakeService.instance != null) {
-                    GoldButton("Arrêter le réveil") { WakeService.send(context, WakeService.ACTION_STOP) }
+                    GoldButton("Arrêter le réveil") { WakeService.stopNow(context) }
                 }
                 Text(
                     "Si la radio ne répond pas (pas de connexion) ou si elle est fermée à cette heure (Chabbat, du vendredi 12 h au dimanche 1 h, et chaque nuit de minuit à 1 h, heure d’Abidjan), c’est la sonnerie d’alarme du téléphone qui retentit : vous vous réveillez quand même.",

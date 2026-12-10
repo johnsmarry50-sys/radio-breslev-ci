@@ -85,6 +85,18 @@ class WakeService : Service() {
         fun send(context: Context, action: String) {
             context.startService(Intent(context, WakeService::class.java).setAction(action))
         }
+
+        /** Arrête la sonnerie tout de suite (même processus), sinon par message au service. */
+        fun stopNow(context: Context) {
+            val s = instance
+            if (s != null) s.finish() else send(context, ACTION_STOP)
+        }
+
+        /** « 10 minutes de plus » tout de suite. */
+        fun snoozeNow(context: Context) {
+            val s = instance
+            if (s != null) s.snooze() else send(context, ACTION_SNOOZE)
+        }
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -105,11 +117,7 @@ class WakeService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> finish()
-            ACTION_SNOOZE -> {
-                AlarmPrefs.setSnooze(System.currentTimeMillis() + 10 * 60_000L)
-                Alarms.scheduleWake(this)
-                finish()
-            }
+            ACTION_SNOOZE -> snooze()
             else -> ring()
         }
         return START_NOT_STICKY
@@ -241,7 +249,13 @@ class WakeService : Service() {
         }
     }
 
-    private fun finish() {
+    fun snooze() {
+        AlarmPrefs.setSnooze(System.currentTimeMillis() + 10 * 60_000L)
+        Alarms.scheduleWake(this)
+        finish()
+    }
+
+    fun finish() {
         ringing = false
         mode = ""
         main.removeCallbacksAndMessages(null)
@@ -283,10 +297,10 @@ class WakeActivity : ComponentActivity() {
         setContent {
             RadioTheme {
                 WakeScreen(
-                    onStop = { WakeService.send(this, WakeService.ACTION_STOP); finish() },
-                    onSnooze = { WakeService.send(this, WakeService.ACTION_SNOOZE); finish() },
+                    onStop = { WakeService.stopNow(this); finish() },
+                    onSnooze = { WakeService.snoozeNow(this); finish() },
                     onListen = {
-                        WakeService.send(this, WakeService.ACTION_STOP)
+                        WakeService.stopNow(this)
                         startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_LISTEN, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         finish()
                     },

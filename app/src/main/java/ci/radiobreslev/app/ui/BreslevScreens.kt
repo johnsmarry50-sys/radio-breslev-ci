@@ -345,6 +345,22 @@ fun ShowsScreen(nav: Nav) {
                 Text("Cours de Torah, vie de couple, paroles de la rue… Les émissions passent à l’antenne : écoutez le direct pour les retrouver.", color = C.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
             }
         }
+        item { TodaySchedule() }
+        item {
+            InfoCard {
+                Text("La semaine de la radio", color = C.Ink, style = MaterialTheme.typography.titleMedium)
+                listOf(
+                    "Du lundi au jeudi à 19:00 : l’émission du jour, rediffusée à 22:00",
+                    "Du lundi au jeudi à 11:00 et 15:00 : Likouté Moharan",
+                    "Du dimanche au jeudi à 21:00 : le conte de la semaine",
+                    "Chaque jour d’ouverture : musique de 8:00 à 10:00 et de 16:00 à 17:40",
+                    "De 1:00 à 5:00 : La Nuit Breslev, 100 % musique",
+                    "Fermée pour Chabbat du vendredi 12:00 au dimanche 1:00, et chaque nuit de minuit à 1:00",
+                ).forEach { Bullet(it) }
+                Text("Heure d’Abidjan (UTC+0).", color = C.Muted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 8.dp))
+            }
+        }
+        item { SectionTitle("Les émissions", Modifier.padding(horizontal = 20.dp)) }
         items(Breslev.programmes) { p ->
             InfoCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {

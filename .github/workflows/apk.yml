@@ -43,16 +43,20 @@ jobs:
         env:
           GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
         run: gradle assembleRelease --stacktrace
-      - run: cp app/build/outputs/apk/release/app-release.apk Radio-Breslev-CI-4.0.apk
+      - name: Nom de l'APK
+        run: |
+          VER=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/release/app-release.apk "Radio-Breslev-CI-$VER.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Radio-Breslev-CI
-          path: Radio-Breslev-CI-4.0.apk
+          path: Radio-Breslev-CI-${{ env.VER }}.apk
       - name: Publier l'APK
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v4.0-build${{ github.run_number }}" Radio-Breslev-CI-4.0.apk \
-            --title "Radio Breslev Côte d'Ivoire 4.0 native (build ${{ github.run_number }})" \
+          gh release create "v$VER-build${{ github.run_number }}" "Radio-Breslev-CI-$VER.apk" \
+            --title "Radio Breslev Côte d'Ivoire $VER native (build ${{ github.run_number }})" \
             --notes "Application 100 % native (Kotlin + Jetpack Compose). Fichier APK à installer sur Android."

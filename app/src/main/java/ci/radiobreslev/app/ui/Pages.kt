@@ -84,6 +84,10 @@ sealed interface Page {
     data object NotesHome : Page
     data class NoteEditor(val id: Long) : Page
     data object Shows : Page
+    data object WakeAndReminders : Page
+    data object Sleep : Page
+    data object Sport : Page
+    data object RavQuestions : Page
 }
 
 class PageStack {
@@ -150,6 +154,10 @@ private fun PageContent(page: Page, nav: Nav, hub: PlayerHub) {
         Page.NotesHome -> NotesScreen(nav)
         is Page.NoteEditor -> NoteEditorScreen(page.id, nav)
         Page.Shows -> ShowsScreen(nav)
+        Page.WakeAndReminders -> WakeSettingsScreen(nav)
+        Page.Sleep -> SleepScreen(hub, nav)
+        Page.Sport -> SportScreen(hub, nav)
+        Page.RavQuestions -> RavScreen(nav)
     }
 }
 

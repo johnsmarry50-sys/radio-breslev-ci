@@ -136,6 +136,7 @@ fun DirectScreen(hub: PlayerHub, nav: Nav) {
             }
         }
 
+        item { OnAirCard(nav) }
         item { SongsCard(hub, nav) }
         item { WeekCard(nav, Modifier.padding(top = 8.dp)) }
 

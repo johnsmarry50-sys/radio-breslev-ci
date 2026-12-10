@@ -16,7 +16,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.FitnessCenter
+import androidx.compose.material.icons.rounded.QuestionAnswer
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FamilyRestroom
 import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
@@ -60,6 +64,8 @@ fun PrayScreen(nav: Nav) {
                 TileSpec("Bénédictions", "Havdala, ’Hanouka, prière de la lune…", Icons.Rounded.Star, Tints.cedar) { nav.stack.push(Page.LibrarySection("prieres")) },
                 TileSpec("Horaires et Chabbat", city.name, Icons.Rounded.WbTwilight, Tints.royal) { nav.stack.push(Page.Times) },
                 TileSpec("Calendrier juif", "Fêtes, parasha, Omer", Icons.Rounded.CalendarMonth, Tints.plum) { nav.stack.push(Page.CalendarHome) },
+                TileSpec("Rappels de prière", "Cha’harit, Min’ha, Arvit, Chabbat", Icons.Rounded.Alarm, Tints.ruby) { nav.stack.push(Page.WakeAndReminders) },
+                TileSpec("Question au Rav", "Posez la vôtre, lisez les réponses", Icons.Rounded.QuestionAnswer, Tints.slate) { nav.stack.push(Page.RavQuestions) },
             )
         )
         item { WeekCard(nav, Modifier.padding(top = 10.dp)) }
@@ -117,7 +123,11 @@ fun moreTiles(nav: Nav): List<TileSpec> = listOf(
     TileSpec("Bibliothèque", "Hors ligne : Torah, Michna…", Icons.AutoMirrored.Rounded.LibraryBooks, Tints.royal) { nav.stack.push(Page.LibraryHome) },
     TileSpec("Calendrier", "Fêtes, Chabbat, horaires", Icons.Rounded.CalendarMonth, Tints.plum) { nav.stack.push(Page.CalendarHome) },
     TileSpec("Mes notes", "Vos pensées, gardées ici", Icons.Rounded.EditNote, Tints.slate) { nav.stack.push(Page.NotesHome) },
-    TileSpec("Émissions", "Les programmes de la radio", Icons.Rounded.Mic, Tints.teal) { nav.stack.push(Page.Shows) },
+    TileSpec("Émissions", "Le programme de la radio", Icons.Rounded.Mic, Tints.teal) { nav.stack.push(Page.Shows) },
+    TileSpec("Réveil radio", "Et rappels de prière", Icons.Rounded.Alarm, Tints.ruby) { nav.stack.push(Page.WakeAndReminders) },
+    TileSpec("Question au Rav", "Les réponses du Rav", Icons.Rounded.QuestionAnswer, Tints.royal) { nav.stack.push(Page.RavQuestions) },
+    TileSpec("Sommeil", "Mode nuit et mes nuits", Icons.Rounded.Bedtime, Tints.plum) { nav.stack.push(Page.Sleep) },
+    TileSpec("Sport", "Podomètre, chrono, intervalles", Icons.Rounded.FitnessCenter, Tints.cedar) { nav.stack.push(Page.Sport) },
 )
 
 /** Carte « La musique de la radio » de l’onglet Direct. */

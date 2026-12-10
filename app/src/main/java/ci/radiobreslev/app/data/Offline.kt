@@ -125,6 +125,16 @@ object Biblio {
         }
     }
 
+    /** Rang de la parasha (0 = Béréchit), dans l’ordre du calendrier. */
+    suspend fun torahIndex(id: String): Int =
+        sections().firstOrNull { it.id == "torah" }?.groups?.flatMap { it.items }?.indexOfFirst { it.id == id } ?: -1
+
+    /** Premier chapitre de la parasha (« 22:2-25:9 » → 22). */
+    suspend fun torahStartChapter(id: String): Int {
+        val i = torahIndex(id)
+        return Jewish.parashaInfo(i)?.verses?.substringBefore(':')?.toIntOrNull() ?: 1
+    }
+
     suspend fun find(section: String, id: String): LibItem? =
         sections().firstOrNull { it.id == section }?.groups?.flatMap { it.items }?.firstOrNull { it.id == id }
 

@@ -133,9 +133,10 @@ object Rich {
 
     /**
      * Découpe en versets d’après les balises « passouk » (ou « michna ») et « chapitre ».
-     * Sans balise de chapitre, un numéro de verset qui redescend ouvre le chapitre suivant.
+     * Sans balise de chapitre, un numéro de verset qui redescend ouvre le chapitre suivant
+     * ({@code prevVerse} : dernier verset du passage précédent, pour enchaîner les montées).
      */
-    fun verses(html: String, startChapter: Int, gold: Color): List<Verse> {
+    fun verses(html: String, startChapter: Int, gold: Color, prevVerse: Int = 0, rollover: Boolean = true): List<Verse> {
         val out = ArrayList<Verse>()
         val stack = ArrayList<Tag>()
         var chapter = startChapter
@@ -145,6 +146,7 @@ object Rich {
         var curLabel = ""
         var curMarker = ""
         var curChapter = startChapter
+        var last = prevVerse
         var b = AnnotatedString.Builder()
 
         fun flush() {
@@ -186,10 +188,11 @@ object Rich {
                     flush()
                     when {
                         pendingChapter > 0 -> { chapter = pendingChapter; pendingChapter = -1 }
-                        curVerse > 0 && n < curVerse -> chapter += 1
+                        rollover && last > 0 && n < last -> chapter += 1
                     }
                     curChapter = chapter
                     curVerse = n
+                    last = n
                     curLabel = label
                     curMarker = marker
                     marker = ""

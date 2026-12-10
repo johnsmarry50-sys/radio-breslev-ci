@@ -157,9 +157,10 @@ object Jewish {
         for (r in fetes.optJSONArray("l").arrs()) {
             val date = LocalDate.parse(r.optString(0))
             val key = r.optString(1)
-            val last = out.lastOrNull()
-            if (last != null && last.key == key && last.end.plusDays(1) == date) {
-                out[out.size - 1] = last.copy(end = date)
+            // Deux fêtes peuvent se chevaucher (’Hanoucca et Roch ’Hodech) : on prolonge la bonne.
+            val open = (out.size - 1 downTo maxOf(0, out.size - 6)).firstOrNull { out[it].key == key && out[it].end.plusDays(1) == date }
+            if (open != null) {
+                out[open] = out[open].copy(end = date)
                 continue
             }
             val t = texts?.optJSONObject(key)

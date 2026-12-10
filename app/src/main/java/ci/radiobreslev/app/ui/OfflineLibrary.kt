@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -217,6 +218,22 @@ private data class ReadView(
 
 private val REF = Regex("(\\d+):(\\d+)")
 
+/** Rattache chaque commentaire de Rachi au verset du texte qui porte ce numéro, dans l’ordre de lecture. */
+private fun alignRachi(hebrew: List<Verse>, rachi: List<Verse>): Map<Pair<Int, Int>, AnnotatedString> {
+    val keys = hebrew.filter { it.verse > 0 }
+    val out = LinkedHashMap<Pair<Int, Int>, AnnotatedString>()
+    var ptr = 0
+    for (r in rachi) {
+        if (r.verse <= 0 || r.text.text.isBlank() || keys.isEmpty()) continue
+        var j = ptr
+        while (j < keys.size && keys[j].verse != r.verse) j++
+        if (j < keys.size) ptr = j
+        val k = keys[ptr].chapter to keys[ptr].verse
+        out[k] = out[k]?.let { prev -> buildAnnotatedString { append(prev); append("\n"); append(r.text) } } ?: r.text
+    }
+    return out
+}
+
 @Composable
 fun LibraryTextScreen(page: Page.LibraryText, nav: Nav) {
     val item = rememberItem(page.section, page.id)
@@ -230,21 +247,30 @@ fun LibraryTextScreen(page: Page.LibraryText, nav: Nav) {
                     "torah" -> {
                         val p = Biblio.parasha(book)
                         if (page.part < p.lectures.size) {
+                            // Les montées sans référence continuent là où la précédente s’arrête.
+                            var chapter = Biblio.torahStartChapter(book.id)
+                            var lastVerse = 0
+                            var hebrew: List<Verse> = emptyList()
+                            for (k in 0..page.part) {
+                                val l = p.lectures[k]
+                                val refChapter = REF.find(l.ref)?.groupValues?.get(1)?.toIntOrNull()
+                                val vs = if (refChapter != null) Rich.verses(l.he, refChapter, gold) else Rich.verses(l.he, chapter, gold, lastVerse)
+                                vs.lastOrNull { it.verse > 0 }?.let { chapter = it.chapter; lastVerse = it.verse }
+                                if (k == page.part) hebrew = vs
+                            }
                             val l = p.lectures[page.part]
-                            val start = REF.find(l.ref)?.groupValues?.get(1)?.toIntOrNull() ?: 1
-                            val rachi = Rich.verses(l.rachi, start, gold).associate { v -> (v.chapter to v.verse) to v.text }
-                            ReadView(Rich.verses(l.he, start, gold), rachi, Biblio.french(p.sf), parts = p.lectures.size + 1, note = l.ref)
+                            ReadView(hebrew, alignRachi(hebrew, Rich.verses(l.rachi, 1, gold)), Biblio.french(p.sf), parts = p.lectures.size + 1, note = l.ref)
                         } else {
                             ReadView(paragraphs = Rich.paragraphs(Rich.annotate(p.haftara, gold)), parts = p.lectures.size + 1)
                         }
                     }
                     "neviim", "ketouvim" -> {
                         val ch = Biblio.chapters(book)
-                        ReadView(Rich.verses(ch.getOrElse(page.part) { "" }, page.part + 1, gold), french = Biblio.french(book.sf), parts = ch.size)
+                        ReadView(Rich.verses(ch.getOrElse(page.part) { "" }, page.part + 1, gold, rollover = false), french = Biblio.french(book.sf), parts = ch.size)
                     }
                     "michna" -> {
                         val ch = Biblio.chapters(book)
-                        ReadView(Rich.verses(ch.getOrElse(page.part) { "" }, page.part + 1, gold), parts = ch.size)
+                        ReadView(Rich.verses(ch.getOrElse(page.part) { "" }, page.part + 1, gold, rollover = false), parts = ch.size)
                     }
                     else -> {
                         val list = Biblio.ritePrayers(book)

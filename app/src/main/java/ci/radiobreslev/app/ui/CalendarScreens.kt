@@ -86,6 +86,7 @@ fun WeekCard(nav: Nav, modifier: Modifier = Modifier) {
                     Text(p.name, color = Color.White, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (p.he.isNotBlank()) Text(p.he, fontFamily = Serif, fontSize = 21.sp, color = C.GoldLight)
                 }
+                if (p.special.isNotBlank() && p.indices.isNotEmpty()) Text("Chabbat ${p.special}", color = C.GoldLight, style = MaterialTheme.typography.labelLarge)
                 if (p.summary.isNotBlank()) Text(p.summary, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
             }
             Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

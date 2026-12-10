@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Balance
-import androidx.compose.material.icons.rounded.LibraryBooks
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Star
@@ -58,7 +58,7 @@ fun sectionIcon(id: String): ImageVector = when (id) {
     "michna" -> Icons.Rounded.Balance
     "sidour" -> Icons.AutoMirrored.Rounded.MenuBook
     "prieres" -> Icons.Rounded.Star
-    else -> Icons.Rounded.LibraryBooks
+    else -> Icons.AutoMirrored.Rounded.LibraryBooks
 }
 
 fun sectionTint(id: String) = when (id) {

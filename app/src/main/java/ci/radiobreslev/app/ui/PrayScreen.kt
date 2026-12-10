@@ -19,7 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FamilyRestroom
-import androidx.compose.material.icons.rounded.LibraryBooks
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MusicNote
@@ -114,7 +114,7 @@ fun moreTiles(nav: Nav): List<TileSpec> = listOf(
     TileSpec("Jeux", "Quiz et Alef-Beth", Icons.Rounded.EmojiEvents, Tints.gold) { nav.stack.push(Page.GamesHome) },
     TileSpec("Rabbi Na’hman", "Les 13 contes et ses paroles", Icons.Rounded.LocalFireDepartment, Tints.fire) { nav.stack.push(Page.NahmanHome) },
     TileSpec("Vie juive", "Le quotidien, les bénédictions", Icons.Rounded.FamilyRestroom, Tints.cedar) { nav.stack.push(Page.DailyLife) },
-    TileSpec("Bibliothèque", "Hors ligne : Torah, Michna…", Icons.Rounded.LibraryBooks, Tints.royal) { nav.stack.push(Page.LibraryHome) },
+    TileSpec("Bibliothèque", "Hors ligne : Torah, Michna…", Icons.AutoMirrored.Rounded.LibraryBooks, Tints.royal) { nav.stack.push(Page.LibraryHome) },
     TileSpec("Calendrier", "Fêtes, Chabbat, horaires", Icons.Rounded.CalendarMonth, Tints.plum) { nav.stack.push(Page.CalendarHome) },
     TileSpec("Mes notes", "Vos pensées, gardées ici", Icons.Rounded.EditNote, Tints.slate) { nav.stack.push(Page.NotesHome) },
     TileSpec("Émissions", "Les programmes de la radio", Icons.Rounded.Mic, Tints.teal) { nav.stack.push(Page.Shows) },

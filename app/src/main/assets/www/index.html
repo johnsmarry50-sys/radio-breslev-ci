@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10182d">
+<title>Radio Breslev Côte d’Ivoire</title>
+<style>
+/* VOICE   everyday, warm and calm: a community radio that also opens the books
+   IDEA    a night broadcast from Abidjan: the Breslev flame on air, the study table beside it
+   PICTURE the live stage: the flame glowing in a night-blue field, waves rippling while it plays
+   COLOUR  Beth Midrash palette: night #10182d, brand blue #263f86, gold #a87924 / #e1b85f, flame orange
+   TYPE    Frank Ruhl Libre (titles, Hebrew) + Assistant (text, Hebrew)
+   LAYOUT  phone first: top bar, one scrolling view, mini-player, four tabs; centred 760px column when wider */
+@font-face{font-family:Assistant;font-weight:400;font-display:swap;src:url(fonts/assistant-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-weight:400;font-display:swap;src:url(fonts/assistant-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:600;font-display:swap;src:url(fonts/assistant-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-weight:600;font-display:swap;src:url(fonts/assistant-hebrew-600-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:700;font-display:swap;src:url(fonts/assistant-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-weight:700;font-display:swap;src:url(fonts/assistant-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-weight:800;font-display:swap;src:url(fonts/assistant-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-weight:800;font-display:swap;src:url(fonts/assistant-hebrew-800-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef1f7;--ink:#182039;--muted:#5d6684;--line:#e0e5ef;--brand:#263f86;--brand2:#e9edfb;--gold:#a87924;--goldink:#ffffff;--gold2:#f6ecd8;--red:#c0392b;--night:#10182d;--night2:#1d2c5a;--gl:#e1b85f;--shadow:0 10px 28px rgba(24,32,57,.08);--sans:Assistant,"Segoe UI",Roboto,system-ui,sans-serif;--serif:"Frank Ruhl Libre",Georgia,"Times New Roman",serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1324;--panel:#151e34;--panel2:#1c2944;--ink:#edf0fb;--muted:#a7b0c9;--line:#2a3858;--brand:#9aafef;--brand2:#202e50;--gold:#e1b85f;--goldink:#10182d;--gold2:#2e2a22;--red:#f08b8f;--shadow:0 10px 28px rgba(0,0,0,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1324;--panel:#151e34;--panel2:#1c2944;--ink:#edf0fb;--muted:#a7b0c9;--line:#2a3858;--brand:#9aafef;--brand2:#202e50;--gold:#e1b85f;--goldink:#10182d;--gold2:#2e2a22;--red:#f08b8f;--shadow:0 10px 28px rgba(0,0,0,.28)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.f{fill:currentColor;stroke:none}
+.he{font-family:var(--serif)}
+h2{font:800 21px/1.2 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:13px;font-weight:800;text-decoration:none;background:var(--brand);color:#fff}
+.btn.gold{background:var(--gold);color:var(--goldink)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.wide{width:100%}
+.btn .ic{width:18px;height:18px}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:700;text-decoration:none;min-height:44px}
+.link .ic{width:17px;height:17px}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:38px;border-radius:10px;font-weight:700;color:var(--muted);font-size:15px}
+.seg button.on{background:var(--panel);color:var(--brand);box-shadow:0 2px 8px rgba(24,32,57,.08)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;min-height:58px;border-bottom:1px solid var(--line);text-decoration:none}
+.row:last-child{border-bottom:0}
+.row .tx{flex:1;display:flex;flex-direction:column}
+.row .tx b{font-weight:700;line-height:1.3}
+.row .tx small{color:var(--muted);font-size:14px;line-height:1.35}
+.row .he{color:var(--muted);font-size:17px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.row .chev{width:18px;height:18px;color:var(--muted)}
+.empty{padding:18px;color:var(--muted);text-align:center}
+.empty p{margin:0 0 12px}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%;animation:sk 1.3s linear infinite;margin:14px}
+@keyframes sk{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-play="idle">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></symbol>
+<symbol id="i-eq" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7C10 5.4 7.4 4.8 4 5v13c3.4-.2 6 .4 8 2 2-1.6 4.6-2.2 8-2V5c-3.4-.2-6 .4-8 2zM12 7v13"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16 5.6l3-.8 3.4 14.6-3 .8z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c.8-3.3 3.4-5.2 6.5-5.2s5.7 1.9 6.5 5.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9C10.5 5.5 7 5 7 7.5S10 9 12 9zm0 0c1.5-3.5 5-4 5-1.5S14 9 12 9z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></symbol>
+</svg>
+
+<style>
+#app{height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+@media (min-width:780px){#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.body{flex:1;position:relative;min-height:0;overflow:hidden}
+.page{position:absolute;inset:0;display:flex;flex-direction:column}
+.top{flex:none;height:58px;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brandline{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;background:radial-gradient(circle at 50% 60%,#3a2410,#161210 70%);display:grid;place-items:center;flex:none}
+.logo img{height:27px}
+.brandline b{display:block;font:900 19px/1.05 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandline small{display:block;color:var(--gold);font-weight:700;font-size:13px;line-height:1.2}
+.ibtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);flex:none}
+.ibtn:active{background:var(--panel2)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--gold2);color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap}
+.chip .ic{width:16px;height:16px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.view{padding:14px 16px 34px}
+.title{font:900 clamp(30px,8vw,40px)/1.05 var(--serif);letter-spacing:-.02em;margin:18px 0 14px;text-wrap:balance}
+</style>
+
+<div id="app">
+<div class="body">
+<div class="page" id="home">
+<header class="top">
+  <div class="brandline"><span class="logo"><img src="img/flame.png" alt=""></span><div><b>Radio Breslev</b><small>Côte d’Ivoire</small></div></div>
+  <button class="chip" id="sleepChip" data-sleep hidden><svg class="ic"><use href="#i-moon"/></svg><span></span></button>
+  <button class="ibtn" data-share aria-label="Partager la radio"><svg class="ic"><use href="#i-share"/></svg></button>
+</header>
+<main id="main">
+
+<style>
+.stage{position:relative;border-radius:26px;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 50% 62%,rgba(238,125,43,.30),rgba(238,125,43,0) 60%),linear-gradient(165deg,#22336a 0%,#10182d 58%,#0a1020 100%);height:clamp(250px,44vh,380px);box-shadow:0 18px 40px rgba(16,24,45,.28)}
+.stage svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.wave{transform-box:fill-box;transform-origin:center}
+body[data-play=playing] .wave{animation:ripple 4.4s linear infinite}
+.wave.w1{animation-delay:-1.1s!important}
+.wave.w2{animation-delay:-2.2s!important}
+.wave.w3{animation-delay:-3.3s!important}
+@keyframes ripple{0%{transform:scale(.8);opacity:0}20%{opacity:.55}100%{transform:scale(1.45);opacity:0}}
+.glow{position:absolute;left:50%;top:43%;width:min(70%,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(250,160,60,.5) 0%,rgba(238,125,43,.16) 42%,rgba(238,125,43,0) 70%)}
+.stage .flame{position:absolute;left:50%;top:42%;height:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 20px rgba(238,110,40,.45))}
+.stage-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-weight:800;color:#fff;font-size:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff4d3d;box-shadow:0 0 0 0 rgba(255,77,61,.6)}
+body[data-play=playing] .live i{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,77,61,0)}100%{box-shadow:0 0 0 0 rgba(255,77,61,0)}}
+.where{color:rgba(255,255,255,.78);font-weight:600;font-variant-numeric:tabular-nums}
+.stage-name{position:absolute;left:18px;right:18px;bottom:44px}
+.stage-name h1{font:900 clamp(30px,8.4vw,40px)/1 var(--serif);margin:0;letter-spacing:-.02em}
+.stage-name p{margin:6px 0 0;color:#e8c77f;font-weight:700;font-size:15px;line-height:1.3}
+.np{position:relative;margin:-34px 10px 0;padding:14px 14px 10px;border-radius:22px}
+.np-row{display:flex;align-items:center;gap:12px}
+.cover{position:relative;width:60px;height:60px;border-radius:14px;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 62%,#5a2a10,#10182d 72%);display:grid;place-items:center}
+.cover img.c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .fb{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-50%)}
+.cover.has .fb{display:none}
+.np-meta{flex:1;display:flex;flex-direction:column}
+.np-meta small{color:var(--gold);font-weight:800;font-size:13px}
+.np-meta b{font:700 19px/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.np-meta span{color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.like[aria-pressed=true]{color:#d6455d}
+.like[aria-pressed=true] .ic{fill:currentColor}
+.prog{margin:14px 2px 0}
+.bar{height:5px;border-radius:3px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ee7d2b);border-radius:3px}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:8px}
+.side{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;color:var(--muted);font-size:13px;font-weight:700}
+.side .ic{color:var(--ink)}
+.play{position:relative;width:74px;height:74px;border-radius:50%;background:var(--gold);color:var(--goldink);display:grid;place-items:center;box-shadow:0 10px 24px rgba(168,121,36,.35)}
+.play .ic{width:32px;height:32px}
+.play .ring{position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold);display:none;animation:spin 1s linear infinite}
+body[data-play=loading] .play .ring,body[data-play=retry] .play .ring{display:block}
+.play .ip2{display:none}
+body[data-play=playing] .play .ip1,body[data-play=loading] .play .ip1,body[data-play=retry] .play .ip1{display:none}
+body[data-play=playing] .play .ip2,body[data-play=loading] .play .ip2,body[data-play=retry] .play .ip2{display:block}
+.status{margin:6px 0 2px;text-align:center;color:var(--muted);font-size:14px;min-height:21px}
+body[data-play=error] .status,body[data-play=retry] .status{color:var(--red)}
+.sample{margin:2px 0 4px;text-align:center;font-size:13px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;overflow:hidden}
+.trk .cv{position:relative;width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 62%,#5a2a10,#10182d 72%);display:grid;place-items:center}
+.trk .cv img{width:100%;height:100%;object-fit:cover}
+.trk .cv img.fb{position:absolute;left:50%;top:50%;width:auto;height:64%;transform:translate(-50%,-50%)}
+.trk time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px;text-align:left;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.tile img,.tile .tic{width:42px;height:42px}
+.tile .tic{border-radius:12px;background:var(--gold2);color:var(--gold);display:grid;place-items:center}
+.tile b{font-weight:800;line-height:1.2}
+.tile span{color:var(--muted);font-size:14px;line-height:1.35}
+@media (max-width:370px){.tiles{grid-template-columns:1fr}.tile{flex-direction:row;align-items:center}.tile span{display:none}}
+.about{padding:16px}
+.about h2{margin-top:0}
+.about p{margin:0 0 8px}
+</style>
+
+<section class="view" id="v-direct">
+  <div class="stage" id="stage">
+    <svg class="sky" id="sky" aria-hidden="true"></svg>
+    <div class="glow"></div>
+    <img class="flame" src="img/flame.png" alt="La flamme de Rabbi Na’hman">
+    <div class="stage-top"><span class="live"><i></i>En direct</span><span class="where" id="clock">Abidjan</span></div>
+    <div class="stage-name"><h1>Radio Breslev</h1><p>Côte d’Ivoire · musique, Torah et prières</p></div>
+  </div>
+  <div class="np card">
+    <div class="np-row">
+      <div class="cover" data-cover><img class="c" alt="" hidden><img class="fb" src="img/flame.png" alt=""></div>
+      <div class="np-meta"><small>À l’antenne</small><b data-title>Radio Breslev Côte d’Ivoire</b><span data-artist>En direct depuis Abidjan</span></div>
+      <button class="ibtn like" data-like aria-label="J’aime ce titre" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg></button>
+    </div>
+    <div class="prog" data-prog hidden><div class="bar"><i></i></div><div class="times"><span data-el>0:00</span><span data-rem>-0:00</span></div></div>
+    <div class="ctrl">
+      <button class="side" data-sleep><svg class="ic"><use href="#i-moon"/></svg>Minuteur</button>
+      <button class="play" data-toggle aria-label="Écouter le direct"><span class="ring"></span><svg class="ic f ip1"><use href="#i-play"/></svg><svg class="ic f ip2"><use href="#i-pause"/></svg></button>
+      <button class="side" data-share><svg class="ic"><use href="#i-share"/></svg>Partager</button>
+    </div>
+    <p class="status" data-status>Appuyez pour écouter le direct</p>
+    <p class="sample" id="npSample" hidden>Exemple d’affichage : dans l’application, le titre réellement diffusé apparaît ici.</p>
+  </div>
+
+  <div id="histWrap" hidden>
+    <h2>Passés à l’antenne</h2>
+    <ol class="list card" id="hist"></ol>
+  </div>
+
+  <h2>La famille de la radio</h2>
+  <div class="tiles">
+    <a class="tile" href="https://chat.whatsapp.com/IlaAc0lvQWg5Kj7YsJW7nT" data-ext target="_blank" rel="noopener"><img src="img/whatsapp-groupe.png" alt=""><b>Groupe WhatsApp</b><span>Les nouvelles et les rendez-vous de la radio</span></a>
+    <a class="tile" href="https://www.tiktok.com/@david_ben_avraham_225" data-ext target="_blank" rel="noopener"><img src="img/tiktok.png" alt=""><b>TikTok</b><span>Les chants de David Ben Avraham</span></a>
+    <button class="tile" data-go="plus"><span class="tic"><svg class="ic"><use href="#i-gift"/></svg></span><b>Faire un don</b><span>Garder la radio en ligne</span></button>
+  </div>
+
+  <div class="about card" style="margin-top:22px">
+    <h2>À propos de la radio</h2>
+    <p>Le cœur battant de la communauté juive ivoirienne : une musique qui élève l’âme, une Torah qui éclaire chaque pas, une espérance qui ne s’éteint jamais. Ici, on chante, on apprend, on partage.</p>
+    <a class="link" href="https://radiobreslevci.com" data-inapp target="_blank" rel="noopener">radiobreslevci.com<svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+</section>
+
+<style>
+.dateband{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--night);color:#fff;border:0}
+.dateband small{display:block;color:rgba(255,255,255,.75);font-size:14px}
+.dateband b{display:block;font:700 22px/1.2 var(--serif);color:#e8c77f}
+.dateband .hb{font:700 22px/1 var(--serif);color:rgba(255,255,255,.9);white-space:nowrap}
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.search:focus-within{border-color:var(--brand)}
+.search .ic{color:var(--muted)}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;height:100%}
+.sugg{list-style:none;margin:8px 0 0;padding:0;overflow:hidden}
+.sugg button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:50px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.sugg li:last-child button{border-bottom:0}
+.sugg .ic{width:18px;height:18px;color:var(--gold)}
+.sugg span{flex:1}
+.sugg .he{flex:none;color:var(--muted)}
+.sugg .none{padding:14px;color:var(--muted);font-size:15px}
+.bmcard{display:flex;gap:14px;align-items:flex-start;padding:16px;margin-top:14px;text-decoration:none;background:var(--gold2);border:1px solid var(--line);border-color:color-mix(in srgb,var(--gold) 30%,transparent);border-radius:18px}
+.mark{width:48px;height:48px;border-radius:15px;flex:none;background:linear-gradient(145deg,#263f86,#b18a42);color:#fff;display:grid;place-items:center;font:900 25px var(--serif)}
+.bmcard b{display:block;font:800 18px/1.25 var(--serif)}
+.bmcard p{margin:4px 0 8px;color:var(--muted);font-size:15px}
+.bmcard .go{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:800}
+.bmcard .go .ic{width:17px;height:17px}
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;scroll-padding-left:16px}
+.shelf::after{content:"";flex:0 0 4px}
+.book{flex:0 0 138px;height:184px;scroll-snap-align:start;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#fff;background:linear-gradient(160deg,#22336a,#10182d 70%);box-shadow:0 10px 22px rgba(16,24,45,.22);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;inset:7px;border:1px solid rgba(225,184,95,.45);border-radius:11px}
+.book .he{font:700 21px/1.25 var(--serif);color:#e8c77f;position:relative}
+.book b{font-weight:800;font-size:15px;line-height:1.25;position:relative}
+.book small{display:block;color:rgba(255,255,255,.72);font-size:13px;line-height:1.3;margin-top:2px}
+.book .ic{width:22px;height:22px;color:#ee7d2b;margin:0 auto;position:relative}
+.resume{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
+.resume .ic{color:var(--gold)}
+.resume .tx{flex:1}
+.resume b{display:block}
+.resume small{color:var(--muted)}
+.calrow .tx small{color:var(--gold);font-weight:700}
+</style>
+
+<section class="view" id="v-etudier" hidden>
+  <div class="dateband card"><div><small id="gDate"></small><b id="hDate"></b></div><span class="hb" lang="he" aria-hidden="true">לימוד</span></div>
+  <h1 class="title">Étudier aujourd’hui</h1>
+  <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Un livre ou un passage : Tehilim 23…" autocomplete="off" enterkeyhint="search" aria-label="Chercher un livre ou un passage"></label>
+  <ul class="sugg card" id="sugg" hidden></ul>
+  <a class="bmcard" href="https://bethamidrash.org/" data-inapp target="_blank" rel="noopener">
+    <span class="mark">ב</span>
+    <span><b>Les études du jour sur Beth HaMidrash</b><p>’Hok LeIsraël, Chnayim Mikra et la paracha de la semaine, en français avec le texte hébreu et les commentaires.</p><span class="go">Ouvrir les études<svg class="ic"><use href="#i-right"/></svg></span></span>
+  </a>
+  <h2>Programme du jour</h2>
+  <div class="list card" id="cal"></div>
+  <h2>Rabbi Na’hman de Breslev</h2>
+  <div class="shelf" id="shelf"></div>
+  <div id="resumeWrap" hidden>
+    <h2>Reprendre la lecture</h2>
+    <button class="resume card" id="resume"><svg class="ic"><use href="#i-book"/></svg><span class="tx"><b></b><small></small></span><svg class="ic"><use href="#i-right"/></svg></button>
+  </div>
+</section>
+
+<style>
+.bmhero{position:relative;overflow:hidden;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(160deg,#263f86,#10182d 78%);color:#fff;box-shadow:0 16px 34px rgba(16,24,45,.25)}
+.bmhero .mark{width:56px;height:56px;font-size:30px;border:1px solid rgba(255,255,255,.25)}
+.bmhero h1{font:900 clamp(30px,8vw,40px)/1.05 var(--serif);margin:14px 0 6px;letter-spacing:-.02em}
+.bmhero p{margin:0 0 14px;color:rgba(255,255,255,.85)}
+.bmhero .bgh{position:absolute;right:-6px;top:-18px;font:900 150px/1 var(--serif);color:rgba(225,184,95,.12);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.bmhero .btn{background:#e1b85f;color:#10182d}
+.cat{margin-bottom:10px;overflow:hidden}
+.cat-h{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;min-height:62px}
+.cat-h .tx{flex:1;display:flex;flex-direction:column}
+.cat-h b{font:800 18px/1.2 var(--serif)}
+.cat-h small{color:var(--muted);font-size:14px}
+.cat-h .he{font-size:19px;color:var(--gold)}
+.cat-h .chev{transition:transform .2s;color:var(--muted)}
+.cat-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.cat-b{border-top:1px solid var(--line)}
+.myrow .rm{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none}
+.myrow .rm .ic{width:18px;height:18px}
+.myrow .open{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:44px}
+</style>
+
+<section class="view" id="v-biblio" hidden>
+  <div class="bmhero">
+    <span class="bgh" aria-hidden="true">ספר</span>
+    <span class="mark">ב</span>
+    <h1>Beth HaMidrash</h1>
+    <p>La bibliothèque en français : Torah, Talmud et Bible avec le texte hébreu, une traduction et les commentaires.</p>
+    <ul class="chips"><li>Tanakh</li><li>Talmud Bavli</li><li>Talmud Yerouchalmi</li><li>Michna</li><li>Rambam</li><li>Choul’han Aroukh</li><li>Zohar</li><li>Hassidout</li><li>Moussar</li><li>Midrach</li><li>Tefilot</li></ul>
+    <a class="btn wide" href="https://bethamidrash.org/" data-inapp target="_blank" rel="noopener">Ouvrir la bibliothèque<svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+  <h2>Ma bibliothèque</h2>
+  <div class="seg" id="mySeg"><button data-my="marks" class="on">Marque-pages</button><button data-my="hist">Historique</button><button data-my="likes">Titres aimés</button></div>
+  <div class="card list" id="myList" style="margin-top:10px"></div>
+  <h2>Textes à lire ici</h2>
+  <p class="lead">Ces livres s’ouvrent dans l’application grâce à Sefaria : texte hébreu, avec la traduction française quand elle existe, sinon l’anglaise.</p>
+  <div id="cats"></div>
+</section>
+
+<style>
+.pcard{padding:16px;margin-bottom:12px}
+.pcard h3{font:800 19px/1.25 var(--serif);margin:0 0 6px}
+.pcard p{margin:0 0 10px}
+.pcard .note{color:var(--muted);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btns .btn{flex:1 1 220px}
+.inv{display:flex;gap:14px;align-items:flex-start}
+.inv img{width:52px;height:52px;flex:none}
+.pts{margin:6px 0 10px;padding-left:20px}
+.pts li{margin:2px 0}
+.set{padding:14px 16px;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set>b{display:block;margin-bottom:8px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:17px}
+.stepper .pv{flex:1;text-align:center}
+.stepper .pv .he{display:block;line-height:1.3}
+.ver{color:var(--muted);font-size:14px;margin:6px 0 0}
+#don{scroll-margin-top:12px}
+</style>
+
+<section class="view" id="v-plus" hidden>
+  <h1 class="title">Plus</h1>
+  <div class="card pcard" id="don">
+    <h3>Soutenir la radio</h3>
+    <p>Radio Breslev Côte d’Ivoire vit grâce à vous. Vos dons servent à louer la bande passante de diffusion chez RadioKing, pour que la radio reste en ligne jour et nuit, et à améliorer nos outils de travail. Chaque don, même petit, garde cette lumière allumée : merci de nous soutenir régulièrement.</p>
+    <div class="btns">
+      <a class="btn gold" href="https://vmlzuqaj.mychariow.shop/prd_86hlxxcx" data-ext target="_blank" rel="noopener"><svg class="ic"><use href="#i-gift"/></svg>Faire un don</a>
+      <a class="btn ghost" href="https://wa.me/2250708278001?text=Bonjour%2C%20je%20souhaite%20soutenir%20Radio%20Breslev%20C%C3%B4te%20d%E2%80%99Ivoire." data-ext target="_blank" rel="noopener">Don important : écrire sur WhatsApp</a>
+    </div>
+    <p class="note">Pour un petit don de charité, faites-le directement avec Chariow, en appuyant sur « Faire un don ». Pour un don important, écrivez-nous d’abord sur WhatsApp : nous échangerons avec vous avant votre don.</p>
+  </div>
+
+  <h2>Rejoindre la famille</h2>
+  <div class="card pcard">
+    <div class="inv"><img src="img/whatsapp-groupe.png" alt=""><div>
+      <h3>Rejoignez la famille Radio Breslev Côte d’Ivoire</h3>
+      <p>Une parole qui élève, un chant qui réchauffe, des amis qui avancent ensemble. Notre groupe WhatsApp, c’est la radio au creux de la main : on s’y retrouve chaque jour, on s’encourage, on partage la joie.</p>
+      <ul class="pts"><li>Les nouvelles et les rendez-vous de la radio</li><li>Des paroles de Torah et de Rabbi Na’hman</li><li>Une communauté chaleureuse, unie dans la joie</li></ul>
+    </div></div>
+    <a class="btn wide" href="https://chat.whatsapp.com/IlaAc0lvQWg5Kj7YsJW7nT" data-ext target="_blank" rel="noopener">Rejoindre le groupe</a>
+    <p class="note" style="margin:8px 0 0">Gratuit · vous pouvez quitter le groupe à tout moment.</p>
+  </div>
+  <div class="card pcard">
+    <div class="inv"><img src="img/tiktok.png" alt=""><div>
+      <h3>Retrouvez David Ben Avraham sur TikTok</h3>
+      <p>Des chants qui touchent le cœur, des instants de foi et de joie, à regarder et à partager. Abonnez-vous : chaque nouvelle vidéo vous apporte un peu de lumière.</p>
+    </div></div>
+    <a class="btn wide" href="https://www.tiktok.com/@david_ben_avraham_225" data-ext target="_blank" rel="noopener">Suivre sur TikTok</a>
+  </div>
+  <div class="card pcard">
+    <div class="inv"><img src="img/whatsapp.png" alt=""><div>
+      <h3>Nous écrire</h3>
+      <p>Pour tout renseignement, écrivez-nous sur WhatsApp au <b style="white-space:nowrap">+225 07 08 27 80 01</b>.</p>
+    </div></div>
+    <div class="btns" style="margin-bottom:0">
+      <a class="btn ghost" href="https://wa.me/2250708278001" data-ext target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <a class="btn ghost" href="https://radiobreslevci.com" data-inapp target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg>radiobreslevci.com</a>
+    </div>
+  </div>
+
+  <h2>Partager</h2>
+  <div class="card list">
+    <button class="row" data-shareapp><svg class="ic" style="color:var(--gold)"><use href="#i-send"/></svg><span class="tx"><b>Envoyer l’application</b><small>Le fichier d’installation, à envoyer par WhatsApp</small></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+    <button class="row" data-share><svg class="ic" style="color:var(--gold)"><use href="#i-share"/></svg><span class="tx"><b>Partager le lien de la radio</b><small>radiobreslevci.com</small></span><svg class="ic chev"><use href="#i-right"/></svg></button>
+  </div>
+
+  <h2>Réglages</h2>
+  <div class="card">
+    <div class="set"><b>Apparence</b><div class="seg" id="themeSeg"><button data-theme-set="auto">Automatique</button><button data-theme-set="light">Clair</button><button data-theme-set="dark">Sombre</button></div></div>
+    <div class="set"><b>Taille du texte d’étude</b><div class="stepper"><button data-fs="-1" aria-label="Plus petit">A−</button><div class="pv"><span class="he" lang="he" id="fsHe">בְּרֵאשִׁית</span><span id="fsTr">Au commencement</span></div><button data-fs="1" aria-label="Plus grand">A+</button></div></div>
+    <div class="set"><b>Affichage des textes</b><div class="seg" id="modeSeg"><button data-mode="both">Les deux</button><button data-mode="he">Hébreu</button><button data-mode="tr">Traduction</button></div></div>
+  </div>
+
+  <h2>À propos</h2>
+  <div class="card pcard">
+    <p>Depuis Abidjan, Radio Breslev Côte d’Ivoire diffuse en continu une lumière douce : celle de la foi, de la joie et de l’espérance. Web radio communautaire, elle rythme vos journées de prières, de cours de Torah, de musique juive et de moments de partage : jeux-concours, podcasts, témoignages. La nuit venue, place aux mélodies seules, comme une berceuse pour l’âme.</p>
+    <p class="note">Textes d’étude : Sefaria, bibliothèque libre de textes juifs (la version et la licence sont indiquées sous chaque texte) et Beth HaMidrash (bethamidrash.org). Diffusion : RadioKing.</p>
+    <p class="ver" id="ver">Version 2.0</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<style>
+.reader{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .26s ease,visibility 0s linear .26s;visibility:hidden}
+.reader.on{transform:none;visibility:visible;transition:transform .26s ease,visibility 0s}
+.r-top{flex:none;height:58px;display:flex;align-items:center;gap:4px;padding:0 6px;background:var(--panel);border-bottom:1px solid var(--line)}
+.r-title{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.r-title b{font:800 17px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.r-title span{font:500 15px/1.2 var(--serif);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rAa{font:800 17px var(--serif)}
+#rMark[aria-pressed=true]{color:var(--gold)}
+#rMark[aria-pressed=true] .ic{fill:currentColor}
+.r-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 30px;overscroll-behavior:contain}
+.r-note{font-size:14px;color:var(--muted);background:var(--panel2);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+#rBody{margin-top:8px;--fh:25px;--ft:17px}
+.seg-t{position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--line)}
+.seg-t:last-child{border-bottom:0}
+.seg-t .num{position:absolute;left:0;top:17px;font-size:13px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.seg-t .he{font-size:var(--fh);line-height:1.85;text-align:right;font-weight:500}
+.seg-t .tr{font-size:var(--ft);line-height:1.6;margin-top:6px}
+.seg-t .he+.tr{color:var(--ink);opacity:.92}
+[data-mode=he] .seg-t:not(.ot) .tr{display:none}
+[data-mode=tr] .seg-t:not(.oh) .he{display:none}
+.r-nav{display:flex;gap:10px;margin:18px 0 10px}
+.r-nav .btn{flex:1}
+.r-nav .btn[disabled]{opacity:.4}
+.r-credit{font-size:13px;color:var(--muted);margin:10px 0 0}
+.r-err{padding:26px 8px;text-align:center;color:var(--muted)}
+.r-err b{display:block;color:var(--ink);font:800 19px var(--serif);margin-bottom:6px}
+.sk2 .skel{margin:16px 0}
+</style>
+
+<section class="reader" id="reader" aria-hidden="true" data-mode="both">
+  <header class="r-top">
+    <button class="ibtn" data-close-reader aria-label="Retour"><svg class="ic"><use href="#i-left"/></svg></button>
+    <div class="r-title"><b id="rTitle"></b><span id="rHe" lang="he" dir="rtl"></span></div>
+    <button class="ibtn" id="rMark" aria-label="Marque-page" aria-pressed="false"><svg class="ic"><use href="#i-mark"/></svg></button>
+    <button class="ibtn" id="rAa" aria-label="Agrandir le texte">Aa</button>
+  </header>
+  <div class="r-scroll" id="rScroll">
+    <div class="seg" id="rMode"><button data-mode="both">Les deux</button><button data-mode="he">Hébreu</button><button data-mode="tr">Traduction</button></div>
+    <p class="r-note" id="rNote" hidden></p>
+    <div id="rBody"></div>
+    <div class="r-nav"><button class="btn ghost" id="rPrev"><svg class="ic"><use href="#i-left"/></svg>Précédent</button><button class="btn ghost" id="rNext">Suivant<svg class="ic"><use href="#i-right"/></svg></button></div>
+    <p class="r-credit" id="rCredit"></p>
+    <a class="link" id="rSef" href="https://www.sefaria.org/" data-inapp target="_blank" rel="noopener">Ouvrir ce texte sur Sefaria<svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+</section>
+</div>
+
+<style>
+.mini{flex:none;display:flex;align-items:center;gap:10px;height:62px;padding:0 8px 0 10px;background:var(--night);color:#fff;border-top:1px solid rgba(255,255,255,.06)}
+.mini .open{flex:1;display:flex;align-items:center;gap:10px;text-align:left;min-height:52px}
+.mini .cover{width:44px;height:44px;border-radius:11px}
+.mini .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.mini .tx b{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .tx small{color:#e8c77f;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.eqb{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.eqb i{width:3px;height:100%;background:#e8c77f;border-radius:1px;transform-origin:bottom;transform:scaleY(.35)}
+body[data-play=playing] .eqb i{animation:eqb .9s ease-in-out infinite alternate}
+.eqb i:nth-child(2){animation-delay:-.3s!important}
+.eqb i:nth-child(3){animation-delay:-.6s!important}
+@keyframes eqb{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.mini .play{width:46px;height:46px;box-shadow:none;background:#e1b85f;color:#10182d}
+.mini .play .ic{width:22px;height:22px}
+.mini .play .ring{border-top-color:#e1b85f;inset:-4px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:64px;background:var(--panel);border-top:1px solid var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12.5px;font-weight:700}
+.tabs button span.p{display:grid;place-items:center;width:58px;height:30px;border-radius:15px;transition:background .2s}
+.tabs button.on{color:var(--brand)}
+.tabs button.on span.p{background:var(--brand2)}
+.tabs .ic{width:23px;height:23px}
+</style>
+
+<div class="mini" id="mini" hidden>
+  <button class="open" data-open-player aria-label="Ouvrir le lecteur">
+    <span class="cover" data-cover><img class="c" alt="" hidden><img class="fb" src="img/flame.png" alt=""></span>
+    <span class="tx"><b data-title>Radio Breslev Côte d’Ivoire</b><small><span class="eqb" aria-hidden="true"><i></i><i></i><i></i></span><span data-minisub>En direct</span></small></span>
+  </button>
+  <button class="play" data-toggle aria-label="Écouter le direct"><span class="ring"></span><svg class="ic f ip1"><use href="#i-play"/></svg><svg class="ic f ip2"><use href="#i-pause"/></svg></button>
+</div>
+<nav class="tabs" id="tabs">
+  <button data-tab="direct" class="on"><span class="p"><svg class="ic"><use href="#i-radio"/></svg></span>Direct</button>
+  <button data-tab="etudier"><span class="p"><svg class="ic"><use href="#i-book"/></svg></span>Étudier</button>
+  <button data-tab="biblio"><span class="p"><svg class="ic"><use href="#i-lib"/></svg></span>Bibliothèque</button>
+  <button data-tab="plus"><span class="p"><svg class="ic"><use href="#i-more"/></svg></span>Plus</button>
+</nav>
+</div>
+
+<style>
+.psheet{position:fixed;inset:0;max-width:760px;margin:0 auto;z-index:20;display:flex;flex-direction:column;align-items:center;padding:8px 20px 22px;color:#fff;background:radial-gradient(90% 55% at 50% 38%,rgba(238,125,43,.22),rgba(238,125,43,0) 65%),linear-gradient(180deg,#1d2c5a 0%,#10182d 55%,#0b1122 100%);transform:translateY(102%);transition:transform .3s ease,visibility 0s linear .3s;visibility:hidden;overflow-y:auto}
+.psheet.on{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
+.ps-top{width:100%;display:flex;align-items:center;justify-content:space-between;height:54px}
+.ps-top .ibtn{color:#fff}
+.ps-art{position:relative;width:min(78vw,330px,42vh);aspect-ratio:1;margin:14px 0 20px;border-radius:26px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(238,125,43,.35),rgba(16,24,45,0) 62%),#0f1830;box-shadow:0 24px 50px rgba(0,0,0,.4);border:1px solid rgba(225,184,95,.22)}
+.ps-art img.c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ps-art .fb{height:58%;filter:drop-shadow(0 8px 20px rgba(238,110,40,.45))}
+.ps-art.has .fb{display:none}
+.ps-meta{width:100%;text-align:center}
+.ps-meta b{display:block;font:700 clamp(22px,6vw,28px)/1.2 var(--serif)}
+.ps-meta span{display:block;color:#e8c77f;font-weight:700;font-size:16px;margin-top:4px}
+.psheet .prog{width:100%;margin-top:18px}
+.psheet .bar{background:rgba(255,255,255,.14)}
+.psheet .times{color:rgba(255,255,255,.7)}
+.ps-ctrl{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.ps-ctrl .ibtn{color:#fff;width:48px;height:48px}
+.ps-ctrl .ibtn .ic{width:24px;height:24px}
+.ps-ctrl .play{width:84px;height:84px;background:#e1b85f;color:#10182d;box-shadow:0 12px 30px rgba(225,184,95,.3)}
+.ps-ctrl .play .ic{width:36px;height:36px}
+.ps-ctrl .play .ring{border-top-color:#e1b85f}
+.ps-ctrl .like[aria-pressed=true]{color:#ff7b8f}
+.psheet .status{color:rgba(255,255,255,.72)}
+body[data-play=error] .psheet .status,body[data-play=retry] .psheet .status{color:#ff9d93}
+.ps-sleep{margin:4px 0 0;color:#e8c77f;font-weight:700;font-size:15px}
+.ps-foot{margin:auto 0 0;padding-top:18px;color:rgba(255,255,255,.55);font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(8,12,24,.55)}
+.msheet{position:relative;width:100%;max-width:760px;max-height:84%;overflow-y:auto;background:var(--panel);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px 24px;animation:up .24s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 12px}
+.msheet h3{font:800 21px/1.2 var(--serif);margin:0 0 4px}
+.msheet .he{color:var(--gold);font-size:19px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.opt{min-height:48px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font-weight:800}
+.opt.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid-n{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px;margin-top:8px}
+.grid-n button{height:48px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+.grid-n button.last{background:var(--gold2);border-color:var(--gold);color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:146px;transform:translate(-50%,20px);opacity:0;z-index:40;max-width:min(92vw,520px);background:#10182d;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<section class="psheet" id="player" aria-hidden="true" aria-label="Lecteur du direct">
+  <div class="ps-top"><button class="ibtn" data-close-player aria-label="Réduire le lecteur"><svg class="ic"><use href="#i-down"/></svg></button><span class="live"><i></i>En direct</span><button class="ibtn" data-share aria-label="Partager"><svg class="ic"><use href="#i-share"/></svg></button></div>
+  <div class="ps-art" data-cover><img class="c" alt="" hidden><img class="fb" src="img/flame.png" alt=""></div>
+  <div class="ps-meta"><b data-title>Radio Breslev Côte d’Ivoire</b><span data-artist>En direct depuis Abidjan</span></div>
+  <div class="prog" data-prog hidden><div class="bar"><i></i></div><div class="times"><span data-el>0:00</span><span data-rem>-0:00</span></div></div>
+  <div class="ps-ctrl">
+    <button class="ibtn" data-sleep aria-label="Minuteur de sommeil"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <button class="ibtn like" data-like aria-label="J’aime ce titre" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg></button>
+    <button class="play" data-toggle aria-label="Écouter le direct"><span class="ring"></span><svg class="ic f ip1"><use href="#i-play"/></svg><svg class="ic f ip2"><use href="#i-pause"/></svg></button>
+    <button class="ibtn" data-eq aria-label="Égaliseur"><svg class="ic"><use href="#i-eq"/></svg></button>
+    <button class="ibtn" data-shareapp aria-label="Envoyer l’application"><svg class="ic"><use href="#i-send"/></svg></button>
+  </div>
+  <p class="status" data-status></p>
+  <p class="ps-sleep" id="psSleep" hidden></p>
+  <p class="ps-foot">Radio Breslev Côte d’Ivoire · en direct depuis Abidjan</p>
+</section>
+
+<div class="modal" id="modal" hidden><div class="scrim" data-close-modal></div><div class="msheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const N = (window.Native && typeof window.Native.play === 'function') ? window.Native : null;
+const SEF = 'https://www.sefaria.org';
+const API = {
+  m3u: 'https://api.radioking.io/radio/930386/listen.m3u',
+  now: 'https://api.radioking.io/widget/radio/breslev-cote-divoire/track/current',
+  hist: 'https://api.radioking.io/widget/radio/breslev-cote-divoire/track/ckoi?limit=6'
+};
+const STATION = 'Radio Breslev Côte d’Ivoire';
+const SHARE_TXT = 'Écoutez Radio Breslev Côte d’Ivoire en direct : musique juive, cours de Torah et prières, jour et nuit. https://radiobreslevci.com';
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const setAll = (sel, txt) => $$(sel).forEach(e => { e.textContent = txt; });
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const parseDate = s => { if (!s) return 0; const t = Date.parse(String(s).replace(/([+-]\d\d)(\d\d)$/, '$1:$2')); return isNaN(t) ? 0 : t; };
+const hm = t => t ? new Intl.DateTimeFormat('fr-FR', {hour:'2-digit', minute:'2-digit'}).format(new Date(t)) : '';
+const isHttps = u => /^https:\/\//.test(String(u || ''));
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); }
+
+/* ---------- network (native bridge in the app, fetch elsewhere) ---------- */
+let nfId = 0; const nfWait = new Map(); const memo = new Map();
+window.RB_nf = (id, ok, status, body) => {
+  const w = nfWait.get(id); if (!w) return; nfWait.delete(id); clearTimeout(w.t);
+  if (ok) w.res(body); else w.rej(new Error(status ? 'HTTP ' + status : 'Réseau indisponible'));
+};
+function getText(url) {
+  if (N && N.fetch) return new Promise((res, rej) => {
+    const id = ++nfId;
+    const t = setTimeout(() => { nfWait.delete(id); rej(new Error('Délai dépassé')); }, 25000);
+    nfWait.set(id, {res, rej, t}); N.fetch(id, url);
+  });
+  return fetch(url, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+}
+const getJSON = url => getText(url).then(t => JSON.parse(t));
+function cachedJSON(url) { if (memo.has(url)) return Promise.resolve(memo.get(url)); return getJSON(url).then(j => { memo.set(url, j); if (memo.size > 40) memo.delete(memo.keys().next().value); return j; }); }
+
+/* ---------- links ---------- */
+function openLink(url, inApp) {
+  if (N && N.open) { N.open(url, !!inApp); return; }
+  const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
+}
+
+/* ---------- theme & system bars ---------- */
+const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function isDark() { const a = document.documentElement.getAttribute('data-theme'); return a ? a === 'dark' : !!(mq && mq.matches); }
+function syncBars() {
+  if (!N || !N.bars) return;
+  const p = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff';
+  if (playerOpen) N.bars('#1d2c5a', '#0b1122', false);
+  else N.bars(p, p, !isDark());
+}
+function applyTheme() {
+  const t = LS.get('rb_theme', 'auto'); const r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+  $$('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.themeSet === t));
+  syncBars();
+}
+if (mq && mq.addEventListener) mq.addEventListener('change', syncBars);
+
+/* ---------- player state ---------- */
+const P = {st: 'idle', sleepAt: 0, retry: 0};
+let playerOpen = false, readerOpen = false, modalOpen = false, view = 'direct';
+const STATUS = {
+  idle: 'Appuyez pour écouter le direct',
+  paused: 'En pause · appuyez pour reprendre le direct',
+  loading: 'Connexion au direct…',
+  playing: 'En direct depuis Abidjan',
+  error: 'Impossible d’écouter la radio. Vérifiez votre connexion.'
+};
+function renderPlayer() {
+  document.body.dataset.play = P.st;
+  const txt = P.st === 'retry' ? 'En attente d’Internet (essai n° ' + Math.max(1, P.retry) + ')' : STATUS[P.st] || '';
+  setAll('[data-status]', txt);
+  const lbl = (P.st === 'playing' || P.st === 'loading' || P.st === 'retry') ? 'Mettre en pause' : 'Écouter le direct';
+  $$('[data-toggle]').forEach(b => b.setAttribute('aria-label', lbl));
+  renderSleep();
+}
+window.RB_state = s => {
+  if (!s || typeof s !== 'object') return;
+  P.sleepAt = Number(s.sleepAt) || 0; P.retry = Number(s.retry) || 0;
+  if (s.playing) P.st = 'playing';
+  else if (s.pwr) P.st = (s.error || P.retry > 0) ? 'retry' : 'loading';
+  else P.st = s.error ? 'error' : (P.st === 'idle' ? 'idle' : 'paused');
+  renderPlayer();
+};
+let audio = null, webPausedAt = 0, webSleepT = 0;
+async function webPlay() {
+  P.st = 'loading'; renderPlayer();
+  try {
+    if (!audio) {
+      const t = await getText(API.m3u);
+      const u = t.split(/\r?\n/).map(x => x.trim()).find(x => /^https?:\/\//.test(x));
+      if (!u) throw new Error('flux');
+      audio = new Audio(); audio.preload = 'none'; audio.src = u;
+      audio.addEventListener('playing', () => { P.st = 'playing'; renderPlayer(); });
+      audio.addEventListener('waiting', () => { if (!audio.paused) { P.st = 'loading'; renderPlayer(); } });
+      audio.addEventListener('pause', () => { if (P.st !== 'error') { P.st = 'paused'; renderPlayer(); } });
+      audio.addEventListener('error', () => { P.st = 'error'; renderPlayer(); });
+    } else if (webPausedAt && Date.now() - webPausedAt > 20000) { audio.load(); }
+    await audio.play();
+  } catch (e) {
+    P.st = 'idle'; renderPlayer();
+    toast('Dans cet aperçu, le son est coupé : le direct s’écoute dans l’application.');
+  }
+}
+function play() { if (N) { N.play(); if (P.st !== 'playing') { P.st = 'loading'; renderPlayer(); } } else webPlay(); }
+function pause() { if (N) N.pause(); else if (audio) { audio.pause(); webPausedAt = Date.now(); } P.st = 'paused'; renderPlayer(); }
+function toggle() { if (P.st === 'playing' || P.st === 'loading' || P.st === 'retry') pause(); else play(); }
+
+/* ---------- sleep timer ---------- */
+function sleepLeft() { return P.sleepAt ? Math.max(0, P.sleepAt - Date.now()) : 0; }
+function renderSleep() {
+  const left = sleepLeft(); const chip = $('#sleepChip'); const ps = $('#psSleep');
+  if (left > 0) {
+    const m = Math.max(1, Math.ceil(left / 60000));
+    chip.hidden = false; chip.querySelector('span').textContent = m + ' min';
+    ps.hidden = false; ps.textContent = 'La radio s’arrêtera dans ' + m + ' min';
+  } else { chip.hidden = true; ps.hidden = true; if (P.sleepAt && !N) P.sleepAt = 0; }
+}
+function openSleep() {
+  const left = sleepLeft();
+  modal('<h3>Minuteur de sommeil</h3><p class="lead">La radio baisse doucement puis s’arrête.</p><div class="opts">' +
+    [15, 30, 45, 60, 90, 120].map(m => '<button class="opt" data-sleepset="' + m + '">' + (m < 60 ? m + ' min' : (m / 60) + ' h') + '</button>').join('') + '</div>' +
+    (left > 0 ? '<button class="btn ghost wide" data-sleepset="0">Désactiver (reste ' + Math.ceil(left / 60000) + ' min)</button>' : ''));
+}
+function setSleep(m) {
+  closeModal();
+  if (N && N.sleep) N.sleep(m);
+  else { clearTimeout(webSleepT); P.sleepAt = m ? Date.now() + m * 60000 : 0; if (m) webSleepT = setTimeout(pause, m * 60000); }
+  if (!N) renderSleep();
+  toast(m ? 'La radio s’arrêtera dans ' + (m < 60 ? m + ' min' : (m / 60) + ' h') : 'Minuteur désactivé');
+}
+
+/* ---------- equalizer (app only) ---------- */
+const EQ_FR = {Normal:'Normal', Classical:'Classique', Dance:'Danse', Flat:'Plat', Folk:'Folk', 'Heavy Metal':'Métal', 'Hip Hop':'Hip-hop', Jazz:'Jazz', Pop:'Pop', Rock:'Rock'};
+function openEq() {
+  if (!N || !N.eqInfo) { toast('L’égaliseur se règle dans l’application.'); return; }
+  modal('<h3>Égaliseur</h3><p class="lead">Chargement des réglages…</p>'); N.eqInfo();
+}
+window.RB_eq = o => {
+  if (!modalOpen) return;
+  if (!o || !o.ok || !o.presets || !o.presets.length) { $('#modalBody').innerHTML = '<h3>Égaliseur</h3><p class="lead">L’égaliseur sera disponible dès que la radio joue. Lancez l’écoute puis réessayez.</p>'; return; }
+  $('#modalBody').innerHTML = '<h3>Égaliseur</h3><p class="lead">Choisissez un réglage du son. Il est gardé pour vos prochaines écoutes.</p><div class="opts">' +
+    '<button class="opt' + (o.current < 0 ? ' on' : '') + '" data-eqset="-1">Désactivé</button>' +
+    o.presets.map((p, i) => '<button class="opt' + (o.current === i ? ' on' : '') + '" data-eqset="' + i + '">' + esc(EQ_FR[p] || p) + '</button>').join('') + '</div>';
+};
+
+/* ---------- now playing (RadioKing) ---------- */
+const NP = {title: '', artist: '', cover: '', def: true, start: 0, end: 0, sample: false, key: ''};
+let pollT;
+function setCover(box, url) {
+  const img = box.querySelector('img.c');
+  if (url) {
+    if (img.getAttribute('src') !== url) {
+      img.hidden = true; box.classList.remove('has');
+      img.onload = () => { img.hidden = false; box.classList.add('has'); };
+      img.onerror = () => { img.hidden = true; box.classList.remove('has'); };
+      img.src = url;
+    }
+  } else { img.hidden = true; img.removeAttribute('src'); box.classList.remove('has'); }
+}
+function renderNow() {
+  const has = !!NP.title;
+  setAll('[data-title]', has ? NP.title : STATION);
+  setAll('[data-artist]', has ? (NP.artist || STATION) : 'En direct depuis Abidjan');
+  setAll('[data-minisub]', has ? (NP.artist || 'En direct') : 'En direct');
+  const cover = (!NP.def && isHttps(NP.cover)) ? NP.cover : '';
+  $$('[data-cover]').forEach(b => setCover(b, cover));
+  const prog = NP.start && NP.end > NP.start;
+  $$('[data-prog]').forEach(p => { p.hidden = !prog; });
+  $('#npSample').hidden = !NP.sample;
+  renderLike(); tick();
+}
+async function pollNow() {
+  clearTimeout(pollT); let next = 25000;
+  try {
+    const j = await getJSON(API.now);
+    NP.title = j.title || ''; NP.artist = j.artist || ''; NP.cover = j.cover || ''; NP.def = !!j.default_cover;
+    NP.start = parseDate(j.started_at); NP.end = parseDate(j.end_at); NP.sample = false;
+    if (NP.end) next = Math.max(6000, Math.min(30000, NP.end - Date.now() + 2500));
+    const key = NP.title + '|' + NP.artist;
+    if (key !== NP.key) { NP.key = key; loadHistory(); }
+    renderNow();
+  } catch (e) {
+    if (!N && !NP.title) { const t = Date.now(); Object.assign(NP, {title: 'Shir Netzakh', artist: 'Ariel Palmon', start: t - 64000, end: t + 189000, def: true, sample: true}); renderNow(); }
+    next = 30000;
+  }
+  pollT = setTimeout(pollNow, next);
+}
+async function loadHistory() {
+  try {
+    const j = await getJSON(API.hist);
+    const arr = Array.isArray(j) ? j : (j && (j.tracks || j.items || j.data)) || [];
+    const items = arr.filter(t => t && t.title && !(t.title === NP.title && t.artist === NP.artist)).slice(0, 5);
+    if (!items.length) throw new Error('vide');
+    $('#hist').innerHTML = items.map(t => {
+      const cv = (!t.default_cover && isHttps(t.cover)) ? '<img src="' + esc(t.cover) + '" alt="" loading="lazy">' : '<img class="fb" src="img/flame.png" alt="">';
+      return '<li class="row trk"><span class="cv">' + cv + '</span><span class="tx"><b>' + esc(t.title) + '</b><small>' + esc(t.artist || '') + '</small></span><time>' + esc(hm(parseDate(t.started_at))) + '</time></li>';
+    }).join('');
+    $('#histWrap').hidden = false;
+  } catch (e) { $('#histWrap').hidden = true; }
+}
+const likes = () => LS.get('rb_likes', []);
+function renderLike() {
+  const on = !!NP.title && likes().some(l => l.t === NP.title && l.a === NP.artist);
+  $$('[data-like]').forEach(b => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = !NP.title; });
+}
+function toggleLike() {
+  if (!NP.title) return;
+  let L = likes(); const i = L.findIndex(l => l.t === NP.title && l.a === NP.artist);
+  if (i >= 0) { L.splice(i, 1); toast('Retiré de vos titres aimés'); }
+  else { L.unshift({t: NP.title, a: NP.artist, c: (!NP.def && isHttps(NP.cover)) ? NP.cover : '', at: Date.now()}); L = L.slice(0, 200); toast('Ajouté à vos titres aimés'); }
+  LS.set('rb_likes', L); renderLike(); if (myTab === 'likes') renderMy();
+}
+function tick() {
+  if (NP.start && NP.end > NP.start) {
+    const d = NP.end - NP.start, el = Math.min(d, Math.max(0, Date.now() - NP.start));
+    const pct = (el / d * 100).toFixed(2) + '%';
+    $$('[data-prog] .bar i').forEach(i => { i.style.width = pct; });
+    setAll('[data-el]', mmss(el)); setAll('[data-rem]', '-' + mmss(d - el));
+  }
+  const c = $('#clock');
+  try { c.textContent = 'Abidjan · ' + new Intl.DateTimeFormat('fr-FR', {hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Abidjan'}).format(new Date()); } catch (e) { c.textContent = 'Abidjan'; }
+  renderSleep();
+}
+
+/* ---------- the night sky on the live stage ---------- */
+(function sky() {
+  let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let stars = '';
+  for (let i = 0; i < 52; i++) {
+    const x = (r() * 400).toFixed(1), y = (r() * 230).toFixed(1), rad = (r() * 1.1 + .3).toFixed(2), o = (r() * .55 + .2).toFixed(2);
+    stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="#fff" opacity="' + o + '"/>';
+  }
+  const waves = [74, 108, 142, 176].map((R, i) => '<circle class="wave w' + i + '" cx="200" cy="146" r="' + R + '" fill="none" stroke="#e1b85f" stroke-width="1.2" opacity="' + (.34 - i * .08).toFixed(2) + '"/>').join('');
+  const s = $('#sky'); s.setAttribute('viewBox', '0 0 400 340'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  s.innerHTML = '<g>' + stars + '</g><g>' + waves + '</g>';
+})();
+
+/* ---------- library catalogue (Sefaria titles) ---------- */
+const CATS = [
+  {id: 'breslev', fr: 'Rabbi Na’hman de Breslev', he: 'ברסלב', books: [
+    ['Likoutei Moharan', 'ליקוטי מוהר״ן', 'Likutei Moharan', 286, 'Ses enseignements'],
+    ['Likoutei Moharan II', 'ליקוטי מוהר״ן תנינא', 'Likutei Moharan, Part II', 125, 'Seconde partie'],
+    ['Sippourei Maassiot', 'סיפורי מעשיות', 'Sippurei Maasiyot', 13, 'Les contes'],
+    ['Si’hot HaRan', 'שיחות הר״ן', 'Sichot HaRan', 307, 'Ses conversations'],
+    ['Likoutei Tefilot', 'ליקוטי תפילות', 'Likutei Tefilot, Volume I', 152, 'Les prières de Rabbi Nathan'],
+    ['Sefer HaMidot', 'ספר המידות', 'Sefer HaMiddot', 0, 'Le livre des traits de caractère'],
+    ['Likoutei Etsot', 'ליקוטי עצות', 'Likkutei Etzot', 0, 'Les conseils'],
+    ['’Hayei Moharan', 'חיי מוהר״ן', 'Chayei Moharan', 0, 'Sa vie'],
+    ['Chiv’hei HaRan', 'שבחי הר״ן', 'Shivchei HaRan', 0, 'Ses louanges']]},
+  {id: 'torah', fr: 'Torah', he: 'תורה', books: [
+    ['Berechit', 'בראשית', 'Genesis', 50], ['Chemot', 'שמות', 'Exodus', 40], ['Vayikra', 'ויקרא', 'Leviticus', 27], ['Bamidbar', 'במדבר', 'Numbers', 36], ['Devarim', 'דברים', 'Deuteronomy', 34]]},
+  {id: 'neviim', fr: 'Prophètes', he: 'נביאים', books: [
+    ['Yehochoua', 'יהושע', 'Joshua', 24], ['Choftim', 'שופטים', 'Judges', 21], ['Chmouel I', 'שמואל א', 'I Samuel', 31], ['Chmouel II', 'שמואל ב', 'II Samuel', 24], ['Melakhim I', 'מלכים א', 'I Kings', 22], ['Melakhim II', 'מלכים ב', 'II Kings', 25], ['Yecha’yahou', 'ישעיהו', 'Isaiah', 66], ['Yirmeyahou', 'ירמיהו', 'Jeremiah', 52], ['Ye’hezkel', 'יחזקאל', 'Ezekiel', 48], ['Yona', 'יונה', 'Jonah', 4]]},
+  {id: 'ketouvim', fr: 'Écrits', he: 'כתובים', books: [
+    ['Tehilim', 'תהילים', 'Psalms', 150], ['Michlé', 'משלי', 'Proverbs', 31], ['Iyov', 'איוב', 'Job', 42], ['Chir HaChirim', 'שיר השירים', 'Song of Songs', 8], ['Ruth', 'רות', 'Ruth', 4], ['Ei’kha', 'איכה', 'Lamentations', 5], ['Kohélet', 'קהלת', 'Ecclesiastes', 12], ['Esther', 'אסתר', 'Esther', 10], ['Daniel', 'דניאל', 'Daniel', 12]]},
+  {id: 'michna', fr: 'Michna', he: 'משנה', books: [
+    ['Pirké Avot', 'פרקי אבות', 'Pirkei Avot', 6], ['Berakhot', 'ברכות', 'Mishnah Berakhot', 9], ['Péa', 'פאה', 'Mishnah Peah', 8], ['Chabbat', 'שבת', 'Mishnah Shabbat', 24], ['Pessa’him', 'פסחים', 'Mishnah Pesachim', 10], ['Soukka', 'סוכה', 'Mishnah Sukkah', 5], ['Sanhédrin', 'סנהדרין', 'Mishnah Sanhedrin', 11]]},
+  {id: 'talmud', fr: 'Talmud Bavli', he: 'תלמוד בבלי', daf: true, books: [
+    ['Berakhot', 'ברכות', 'Berakhot', 64], ['Chabbat', 'שבת', 'Shabbat', 157], ['Erouvin', 'עירובין', 'Eruvin', 105], ['Pessa’him', 'פסחים', 'Pesachim', 121], ['Soukka', 'סוכה', 'Sukkah', 56], ['Méguila', 'מגילה', 'Megillah', 32], ['Baba Metsia', 'בבא מציעא', 'Bava Metzia', 119], ['Sanhédrin', 'סנהדרין', 'Sanhedrin', 113]]},
+  {id: 'halakha', fr: 'Halakha', he: 'הלכה', books: [
+    ['Kitsour Choul’han Aroukh', 'קיצור שולחן ערוך', 'Kitzur Shulchan Arukh', 221], ['Choul’han Aroukh · Ora’h ’Hayim', 'שולחן ערוך אורח חיים', 'Shulchan Arukh, Orach Chayim', 697]]}
+];
+const EN2FR = []; CATS.forEach(c => c.books.forEach(b => EN2FR.push([b[2], b[0], b[1]])));
+EN2FR.sort((a, b) => b[0].length - a[0].length);
+function frLabel(ref) {
+  const s = String(ref || '');
+  for (const [en, fr] of EN2FR) if (s === en || s.indexOf(en + ' ') === 0 || s.indexOf(en + ',') === 0) return fr + s.slice(en.length);
+  return s;
+}
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ’'`\-·,]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+function bookByKey(key) { const [cid, i] = String(key).split(':'); const c = CATS.find(x => x.id === cid); return c ? {c, b: c.books[Number(i)], i: Number(i)} : null; }
+
+/* ---------- modal ---------- */
+function modal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden = false; modalOpen = true; }
+function closeModal() { $('#modal').hidden = true; modalOpen = false; }
+function openBook(key) {
+  const k = bookByKey(key); if (!k) return;
+  const [fr, he, en, n] = k.b; const daf = !!k.c.daf;
+  if (!n) { openRef(en); return; }
+  const last = (LS.get('rb_hist', []).find(h => h.ref === en || h.ref.indexOf(en + ' ') === 0) || {}).ref || '';
+  let grid = '';
+  for (let i = daf ? 2 : 1; i <= n; i++) {
+    const ref = en + ' ' + i + (daf ? 'a' : '');
+    grid += '<button data-ref="' + esc(ref) + '"' + (last && (last === ref || last.indexOf(ref + ':') === 0) ? ' class="last"' : '') + '>' + i + '</button>';
+  }
+  modal('<h3>' + esc(fr) + '</h3><div class="he" lang="he" dir="rtl" style="text-align:left">' + esc(he) + '</div>' +
+    (last ? '<button class="btn gold wide" style="margin-top:12px" data-ref="' + esc(last) + '">Reprendre : ' + esc(frLabel(last)) + '</button>' : '') +
+    '<p class="lead" style="margin-top:12px">' + (daf ? 'Choisissez une page (daf)' : 'Choisissez un chapitre') + '</p><div class="grid-n">' + grid + '</div>');
+}
+
+/* ---------- reader (Sefaria v3) ---------- */
+const Rd = {ref: '', d: null, seq: 0, mode: LS.get('rb_mode', 'both'), fs: LS.get('rb_fs', 2)};
+const FS = [[21, 15], [23, 16], [25, 17], [28, 19], [32, 21]];
+function applyFs() {
+  Rd.fs = Math.max(0, Math.min(FS.length - 1, Rd.fs)); LS.set('rb_fs', Rd.fs);
+  const [h, t] = FS[Rd.fs];
+  $('#rBody').style.setProperty('--fh', h + 'px'); $('#rBody').style.setProperty('--ft', t + 'px');
+  $('#fsHe').style.fontSize = h + 'px'; $('#fsTr').style.fontSize = t + 'px';
+}
+function applyMode() {
+  LS.set('rb_mode', Rd.mode); $('#reader').dataset.mode = Rd.mode;
+  $$('#rMode button, #modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === Rd.mode));
+}
+const textUrl = r => SEF + '/api/v3/texts/' + encodeURIComponent(r) + '?version=source&version=french&version=english&return_format=strip_only_footnotes';
+const flat = (t, pre) => Array.isArray(t) ? t.reduce((o, x, i) => o.concat(flat(x, pre ? pre + '.' + (i + 1) : String(i + 1))), []) : [{n: pre || '', s: t == null ? '' : String(t)}];
+const strip = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+const hasText = d => !!(d && Array.isArray(d.versions) && d.versions.some(v => flat(v.text, '').some(x => strip(x.s))));
+async function loadText(ref) {
+  let d = null;
+  try { d = await cachedJSON(textUrl(ref)); } catch (e) { d = null; }
+  if (!hasText(d) && d && d.firstAvailableSectionRef && d.firstAvailableSectionRef !== ref) d = await cachedJSON(textUrl(d.firstAvailableSectionRef));
+  if (!hasText(d) && !/\d/.test(ref)) d = await cachedJSON(textUrl(ref + ' 1'));
+  if (!hasText(d)) throw new Error('vide');
+  return d;
+}
+function clean(html) {
+  const out = document.createElement('div');
+  const doc = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html');
+  (function walk(src, dst) {
+    for (const n of Array.from(src.childNodes)) {
+      if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); continue; }
+      if (n.nodeType !== 1) continue;
+      const tag = n.tagName.toLowerCase();
+      if ((tag === 'sup' && n.classList.contains('footnote-marker')) || (tag === 'i' && n.classList.contains('footnote'))) continue;
+      if (tag === 'br') { dst.appendChild(document.createElement('br')); continue; }
+      const map = {b: 'b', strong: 'b', i: 'i', em: 'i', small: 'small', big: 'big'};
+      if (map[tag]) { const e = document.createElement(map[tag]); dst.appendChild(e); walk(n, e); } else walk(n, dst);
+    }
+  })(doc.body, out);
+  return out;
+}
+const langOf = v => String((v && (v.actualLanguage || v.languageFamilyName || v.language)) || '').toLowerCase();
+function renderText(d) {
+  Rd.d = d; Rd.ref = d.ref || Rd.ref;
+  const vs = d.versions || [];
+  const src = vs.find(v => v.isSource) || vs.find(v => v.direction === 'rtl' || /^he/.test(langOf(v))) || null;
+  const rest = vs.filter(v => v !== src);
+  const tr = rest.find(v => /^(fr|french)/.test(langOf(v))) || rest.find(v => /^(en|english)/.test(langOf(v))) || rest[0] || null;
+  const isFr = tr && /^(fr|french)/.test(langOf(tr));
+  const off = (Array.isArray(d.sections) && d.textDepth && d.sections.length >= d.textDepth) ? Math.max(0, (parseInt(d.sections[d.sections.length - 1], 10) || 1) - 1) : 0;
+  const H = flat(src ? src.text : [], ''), T = flat(tr ? tr.text : [], '');
+  const body = $('#rBody'); body.textContent = '';
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < Math.max(H.length, T.length); i++) {
+    const h = H[i] && strip(H[i].s) ? H[i] : null, t = T[i] && strip(T[i].s) ? T[i] : null;
+    if (!h && !t) continue;
+    const seg = document.createElement('div'); seg.className = 'seg-t' + (h && !t ? ' oh' : '') + (t && !h ? ' ot' : '');
+    const num = document.createElement('span'); num.className = 'num';
+    const n = (h || t).n; num.textContent = /^\d+$/.test(n) ? String(Number(n) + off) : n.replace(/\./g, ':');
+    seg.appendChild(num);
+    if (h) { const e = clean(h.s); e.className = 'he'; e.lang = 'he'; e.dir = 'rtl'; seg.appendChild(e); }
+    if (t) { const e = clean(t.s); e.className = 'tr'; e.lang = isFr ? 'fr' : 'en'; seg.appendChild(e); }
+    frag.appendChild(seg);
+  }
+  body.appendChild(frag);
+  $('#rTitle').textContent = frLabel(Rd.ref); $('#rHe').textContent = d.heRef || '';
+  const note = $('#rNote');
+  if (tr && !isFr) { note.hidden = false; note.textContent = 'Pas encore de traduction française pour ce texte sur Sefaria : la traduction anglaise est affichée.'; }
+  else if (!tr) { note.hidden = false; note.textContent = 'Ce texte n’a pas encore de traduction sur Sefaria : seul le texte hébreu est affiché.'; }
+  else note.hidden = true;
+  if (d.sample) { note.hidden = false; note.textContent = 'Exemple d’affichage : dans l’application, le texte demandé se charge depuis Sefaria.'; }
+  const parts = [];
+  if (src && src.versionTitle) parts.push('Hébreu : ' + src.versionTitle);
+  if (tr && tr.versionTitle) parts.push('Traduction : ' + tr.versionTitle + (tr.license ? ' (' + tr.license + ')' : ''));
+  $('#rCredit').textContent = (parts.length ? parts.join(' · ') + '. ' : '') + 'Textes fournis par Sefaria.';
+  navBtn('#rPrev', d.prev); navBtn('#rNext', d.next);
+  $('#rSef').href = SEF + '/' + encodeURI(String(Rd.ref).replace(/ /g, '_').replace(/:/g, '.'));
+  renderMark();
+  if (!d.sample) addHist(Rd.ref, d.heRef || '');
+}
+function navBtn(sel, ref) { const b = $(sel); b.disabled = !ref; b.dataset.ref = ref || ''; }
+const SAMPLE = {sample: true, ref: 'Genesis 1:1-5', heRef: 'בראשית א׳:א׳-ה׳', sections: [1, 1], textDepth: 2, versions: [
+  {isSource: true, direction: 'rtl', language: 'he', versionTitle: 'Texte massorétique', text: ['בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃', 'וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃', 'וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃', 'וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃', 'וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃']},
+  {language: 'fr', actualLanguage: 'fr', versionTitle: 'Bible du Rabbinat, 1899', license: 'domaine public', text: ['Au commencement, Dieu créa le ciel et la terre.', 'Or la terre n’était que solitude et chaos ; des ténèbres couvraient la face de l’abîme, et le souffle de Dieu planait sur la face des eaux.', 'Dieu dit : « Que la lumière soit ! » Et la lumière fut.', 'Dieu considéra que la lumière était bonne, et il établit une distinction entre la lumière et les ténèbres.', 'Dieu appela la lumière jour, et les ténèbres, il les appela nuit. Il fut soir, il fut matin, un jour.']}]};
+function openReader() {
+  const r = $('#reader'); r.classList.add('on'); r.setAttribute('aria-hidden', 'false'); readerOpen = true; syncMini();
+}
+function closeReader() { const r = $('#reader'); r.classList.remove('on'); r.setAttribute('aria-hidden', 'true'); readerOpen = false; syncMini(); renderResume(); renderMy(); }
+async function openRef(ref) {
+  if (!ref) return;
+  closeModal(); hideSugg(); openReader();
+  Rd.ref = ref; const seq = ++Rd.seq;
+  $('#rTitle').textContent = frLabel(ref); $('#rHe').textContent = ''; $('#rNote').hidden = true; $('#rCredit').textContent = '';
+  $('#rBody').innerHTML = '<div class="sk2">' + '<div class="skel" style="width:92%"></div><div class="skel" style="width:76%"></div><div class="skel" style="width:85%"></div>'.repeat(2) + '</div>';
+  navBtn('#rPrev', ''); navBtn('#rNext', ''); $('#rScroll').scrollTop = 0;
+  try { const d = await loadText(ref); if (seq === Rd.seq) renderText(d); }
+  catch (e) {
+    if (seq !== Rd.seq) return;
+    if (!N) { renderText(SAMPLE); return; }
+    $('#rBody').innerHTML = '<div class="r-err"><b>Texte indisponible</b><p>Le texte n’a pas pu être chargé. Vérifiez votre connexion, ou ouvrez-le directement sur Sefaria.</p><button class="btn ghost" data-ref="' + esc(ref) + '">Réessayer</button></div>';
+    $('#rSef').href = SEF + '/' + encodeURI(String(ref).replace(/ /g, '_'));
+  }
+}
+const marks = () => LS.get('rb_marks', []);
+function renderMark() { const on = marks().some(m => m.ref === Rd.ref); $('#rMark').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+function toggleMark() {
+  if (!Rd.d || Rd.d.sample) return;
+  let M = marks(); const i = M.findIndex(m => m.ref === Rd.ref);
+  if (i >= 0) { M.splice(i, 1); toast('Marque-page retiré'); } else { M.unshift({ref: Rd.ref, he: Rd.d.heRef || '', at: Date.now()}); M = M.slice(0, 200); toast('Marque-page ajouté'); }
+  LS.set('rb_marks', M); renderMark();
+}
+function addHist(ref, he) { let H = LS.get('rb_hist', []).filter(h => h.ref !== ref); H.unshift({ref, he, at: Date.now()}); LS.set('rb_hist', H.slice(0, 30)); }
+function renderResume() {
+  const h = LS.get('rb_hist', [])[0];
+  $('#resumeWrap').hidden = !h; if (!h) return;
+  const b = $('#resume'); b.dataset.ref = h.ref; b.querySelector('b').textContent = frLabel(h.ref); b.querySelector('small').textContent = h.he || '';
+}
+
+/* ---------- "Ma bibliothèque" ---------- */
+let myTab = 'marks';
+const dateFr = t => t ? new Intl.DateTimeFormat('fr-FR', {day: 'numeric', month: 'short'}).format(new Date(t)) : '';
+function renderMy() {
+  $$('#mySeg button').forEach(b => b.classList.toggle('on', b.dataset.my === myTab));
+  const box = $('#myList'); let rows = [];
+  if (myTab === 'likes') {
+    rows = likes().map((l, i) => '<div class="row myrow trk"><span class="cv">' + (isHttps(l.c) ? '<img src="' + esc(l.c) + '" alt="" loading="lazy">' : '<img class="fb" src="img/flame.png" alt="">') + '</span><span class="tx"><b>' + esc(l.t) + '</b><small>' + esc(l.a || '') + ' · ' + esc(dateFr(l.at)) + '</small></span><button class="rm" data-unlike="' + i + '" aria-label="Retirer"><svg class="ic"><use href="#i-trash"/></svg></button></div>');
+    if (!rows.length) rows = ['<p class="empty">Pendant l’écoute, appuyez sur le cœur pour garder ici les titres que vous aimez.</p>'];
+  } else {
+    const L = myTab === 'marks' ? marks() : LS.get('rb_hist', []);
+    rows = L.map((m, i) => '<div class="row myrow"><button class="open" data-ref="' + esc(m.ref) + '"><span class="tx"><b>' + esc(frLabel(m.ref)) + '</b><small>' + esc(dateFr(m.at)) + '</small></span><span class="he" lang="he" dir="rtl">' + esc(m.he || '') + '</span></button>' + (myTab === 'marks' ? '<button class="rm" data-unmark="' + i + '" aria-label="Retirer"><svg class="ic"><use href="#i-trash"/></svg></button>' : '') + '</div>');
+    if (!rows.length) rows = ['<p class="empty">' + (myTab === 'marks' ? 'Aucun marque-page. Dans un texte, appuyez sur l’icône marque-page pour le retrouver ici.' : 'Les textes que vous ouvrez apparaîtront ici.') + '</p>'];
+  }
+  box.innerHTML = rows.join('');
+}
+
+/* ---------- study: dates, calendar, search, shelf ---------- */
+const CAL_FR = {'Parashat Hashavua': 'Paracha de la semaine', 'Haftarah': 'Haftara', 'Daf Yomi': 'Daf Yomi · Talmud', '929': '929 · Tanakh', 'Daily Mishnah': 'Michna Yomit', 'Daily Rambam': 'Rambam du jour', 'Daily Rambam (3 Chapters)': 'Rambam · 3 chapitres', 'Daf a Week': 'Daf de la semaine', 'Halakhah Yomit': 'Halakha Yomit', 'Arukh HaShulchan Yomi': 'Aroukh HaChoul’han Yomi', 'Tanakh Yomi': 'Tanakh Yomi', 'Chok LeYisrael': '’Hok LeIsraël', 'Tanya Yomi': 'Tanya du jour', 'Yerushalmi Yomi': 'Yerouchalmi Yomi', 'Kitzur Shulchan Arukh': 'Kitsour Choul’han Aroukh', 'Zohar for Elul': 'Zohar d’Eloul'};
+function renderDates() {
+  const now = new Date();
+  try { $('#gDate').textContent = new Intl.DateTimeFormat('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).format(now); } catch (e) {}
+  try { $('#hDate').textContent = new Intl.DateTimeFormat('fr-FR-u-ca-hebrew', {day: 'numeric', month: 'long', year: 'numeric'}).format(now).replace(/\s*A\.?\s?M\.?\s*$/i, ''); } catch (e) { $('#hDate').textContent = ''; }
+}
+function calRows(items) {
+  return items.map(i => {
+    const t = (i.title && i.title.en) || ''; const dv = i.displayValue || {};
+    return '<button class="row calrow" data-ref="' + esc(i.ref) + '"><span class="tx"><small>' + esc(CAL_FR[t] || t) + '</small><b>' + esc(frLabel(dv.en || i.ref)) + '</b></span><span class="he" lang="he" dir="rtl">' + esc(dv.he || '') + '</span><svg class="ic chev"><use href="#i-right"/></svg></button>';
+  }).join('');
+}
+async function loadCal() {
+  const box = $('#cal');
+  box.innerHTML = '<div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div><div class="skel" style="width:64%"></div>';
+  try {
+    let tz = 'Africa/Abidjan'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+    const j = await getJSON(SEF + '/api/calendars?diaspora=1&timezone=' + encodeURIComponent(tz));
+    const items = (j.calendar_items || []).filter(i => i && i.ref);
+    if (!items.length) throw new Error('vide');
+    box.innerHTML = calRows(items);
+  } catch (e) {
+    if (!N) {
+      box.innerHTML = calRows([
+        {title: {en: 'Parashat Hashavua'}, displayValue: {en: 'Genesis 1:1-5', he: 'בראשית'}, ref: 'Genesis 1:1-5'},
+        {title: {en: 'Daily Mishnah'}, displayValue: {en: 'Pirkei Avot 1', he: 'פרקי אבות א'}, ref: 'Pirkei Avot 1'},
+        {title: {en: 'Daf Yomi'}, displayValue: {en: 'Berakhot 2a', he: 'ברכות ב'}, ref: 'Berakhot 2a'}]) +
+        '<p class="empty" style="padding:10px 14px;text-align:left;font-size:14px">Exemple d’affichage : dans l’application, le programme réel du jour se charge depuis Sefaria.</p>';
+      return;
+    }
+    box.innerHTML = '<div class="empty"><p>Le programme du jour n’a pas pu être chargé. Vérifiez votre connexion.</p><button class="btn ghost" data-retry-cal>Réessayer</button></div>';
+  }
+}
+function renderShelf() {
+  const c = CATS[0];
+  $('#shelf').innerHTML = c.books.map((b, i) => '<button class="book" data-book="breslev:' + i + '"><span class="he" lang="he" dir="rtl">' + esc(b[1]) + '</span><svg class="ic f"><use href="#i-flame"/></svg><span><b>' + esc(b[0]) + '</b><small>' + esc(b[4] || '') + '</small></span></button>').join('');
+}
+function renderCats() {
+  $('#cats').innerHTML = CATS.map(c => '<div class="cat card"><button class="cat-h" data-cat="' + c.id + '" aria-expanded="false"><span class="tx"><b>' + esc(c.fr) + '</b><small>' + c.books.length + ' livres</small></span><span class="he" lang="he" dir="rtl">' + esc(c.he) + '</span><svg class="ic chev"><use href="#i-down"/></svg></button><div class="cat-b" hidden>' +
+    c.books.map((b, i) => '<button class="row" data-book="' + c.id + ':' + i + '"><span class="tx"><b>' + esc(b[0]) + '</b>' + (b[4] ? '<small>' + esc(b[4]) + '</small>' : '') + '</span><span class="he" lang="he" dir="rtl">' + esc(b[1]) + '</span><svg class="ic chev"><use href="#i-right"/></svg></button>').join('') + '</div></div>').join('');
+}
+let qT, qSeq = 0;
+function hideSugg() { $('#sugg').hidden = true; }
+function localMatches(v) {
+  const m = norm(v).match(/^(.*?)(?:\s+(\d+[ab]?(?:[:.]\d+)?))?$/); if (!m) return [];
+  const name = m[1], num = m[2]; const out = [];
+  CATS.forEach(c => c.books.forEach((b, i) => {
+    if (name.length < 2) return;
+    const hit = norm(b[0]).indexOf(name) === 0 || norm(b[2]).indexOf(name) === 0 || b[1].indexOf(v.trim()) === 0;
+    if (!hit) return;
+    if (num) out.push({label: b[0] + ' ' + num, ref: b[2] + ' ' + num.replace('.', ':'), he: b[1]});
+    else out.push({label: b[0], book: c.id + ':' + i, he: b[1]});
+  }));
+  return out.slice(0, 5);
+}
+async function suggest() {
+  const v = $('#q').value.trim(); const box = $('#sugg');
+  if (v.length < 2) { hideSugg(); return; }
+  const seq = ++qSeq; const items = localMatches(v);
+  try {
+    const j = await getJSON(SEF + '/api/name/' + encodeURIComponent(v) + '?limit=8');
+    if (seq !== qSeq) return;
+    if (j.is_ref) items.push({label: 'Ouvrir « ' + (j.ref || v) + ' »', ref: j.ref || v});
+    (j.completion_objects || []).filter(o => o && o.type === 'ref').slice(0, 6).forEach(o => items.push({label: o.title, ref: o.key || o.title}));
+  } catch (e) {}
+  if (seq !== qSeq) return;
+  const seen = new Set(); const list = items.filter(s => { const k = s.ref || s.book; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+  box.innerHTML = list.length ? list.map(s => '<li><button ' + (s.book ? 'data-book="' + esc(s.book) + '"' : 'data-ref="' + esc(s.ref) + '"') + '><svg class="ic"><use href="#i-book"/></svg><span>' + esc(s.label) + '</span>' + (s.he ? '<span class="he" lang="he" dir="rtl">' + esc(s.he) + '</span>' : '') + '</button></li>').join('')
+    : '<li class="none">Aucun résultat. Essayez le nom en hébreu ou en anglais : תהילים 23, Psalms 23.</li>';
+  box.hidden = false;
+}
+
+/* ---------- navigation ---------- */
+function syncMini() { $('#mini').hidden = playerOpen || (view === 'direct' && !readerOpen); }
+function go(v) {
+  if (readerOpen) closeReader();
+  view = v;
+  $$('#main > .view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === v));
+  $('#main').scrollTop = 0; hideSugg(); syncMini();
+  if (v === 'biblio') renderMy();
+  if (v === 'etudier') renderResume();
+}
+function openPlayer() { const p = $('#player'); p.classList.add('on'); p.setAttribute('aria-hidden', 'false'); playerOpen = true; syncMini(); syncBars(); }
+function closePlayer() { const p = $('#player'); p.classList.remove('on'); p.setAttribute('aria-hidden', 'true'); playerOpen = false; syncMini(); syncBars(); }
+window.RB_back = () => {
+  if (modalOpen) { closeModal(); return true; }
+  if (playerOpen) { closePlayer(); return true; }
+  if (readerOpen) { closeReader(); return true; }
+  if (!$('#sugg').hidden) { hideSugg(); return true; }
+  if (view !== 'direct') { go('direct'); return true; }
+  return false;
+};
+function share() {
+  if (N && N.share) { N.share(SHARE_TXT); return; }
+  if (navigator.share) { navigator.share({text: SHARE_TXT}).catch(() => {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(SHARE_TXT).then(() => toast('Lien copié : collez-le dans WhatsApp'), () => toast('radiobreslevci.com'));
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
+  const a = e.target.closest('a[data-ext], a[data-inapp]');
+  if (a) { e.preventDefault(); openLink(a.href, a.hasAttribute('data-inapp')); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) go(d.tab);
+  else if (d.go) { go(d.go); if (d.go === 'plus') setTimeout(() => $('#don').scrollIntoView({behavior: 'smooth'}), 30); }
+  else if ('toggle' in d) toggle();
+  else if ('sleep' in d) openSleep();
+  else if (d.sleepset != null) setSleep(Number(d.sleepset));
+  else if ('eq' in d) openEq();
+  else if (d.eqset != null) { if (N && N.setEq) N.setEq(Number(d.eqset)); $$('[data-eqset]').forEach(x => x.classList.toggle('on', x === b)); toast(Number(d.eqset) < 0 ? 'Égaliseur désactivé' : 'Réglage appliqué : ' + b.textContent); }
+  else if ('share' in d) share();
+  else if ('shareapp' in d) { if (N && N.shareApp) N.shareApp(); else share(); }
+  else if ('like' in d) toggleLike();
+  else if ('openPlayer' in d) openPlayer();
+  else if ('closePlayer' in d) closePlayer();
+  else if ('closeReader' in d) closeReader();
+  else if ('closeModal' in d) closeModal();
+  else if (d.book) { hideSugg(); openBook(d.book); }
+  else if (d.ref) openRef(d.ref);
+  else if (d.cat) { const body = b.nextElementSibling; const open = body.hidden; body.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  else if (d.my) { myTab = d.my; renderMy(); }
+  else if (d.unmark != null) { const M = marks(); M.splice(Number(d.unmark), 1); LS.set('rb_marks', M); renderMy(); }
+  else if (d.unlike != null) { const L = likes(); L.splice(Number(d.unlike), 1); LS.set('rb_likes', L); renderMy(); renderLike(); }
+  else if (d.mode) { Rd.mode = d.mode; applyMode(); }
+  else if (d.fs) { Rd.fs += Number(d.fs); applyFs(); }
+  else if (d.themeSet) { LS.set('rb_theme', d.themeSet); applyTheme(); }
+  else if ('retryCal' in d) loadCal();
+  else if (b.id === 'rMark') toggleMark();
+  else if (b.id === 'rAa') { Rd.fs = (Rd.fs + 1) % FS.length; applyFs(); }
+});
+$('.stage').addEventListener('click', () => openPlayer());
+$('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(suggest, 260); });
+$('#q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const v = $('#q').value.trim(); if (!v) return;
+  const loc = localMatches(v)[0]; $('#q').blur();
+  if (loc && loc.book) openBook(loc.book); else openRef(loc ? loc.ref : v);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') window.RB_back(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollNow(); renderDates(); } });
+
+/* ---------- start ---------- */
+applyTheme(); applyMode(); applyFs(); renderDates(); renderShelf(); renderCats(); renderMy(); renderResume(); renderNow(); renderPlayer();
+if (N) { try { window.RB_state(JSON.parse(N.state() || '{}')); } catch (e) {} try { $('#ver').textContent = 'Version ' + N.version(); } catch (e) {} }
+pollNow(); loadCal();
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

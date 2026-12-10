@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Radio Breslev Côte d’Ivoire</string>
+    <string name="en_direct">En direct</string>
+    <string name="canal_radio">Radio en direct</string>
+    <string name="lien_copie">Aucune application pour ouvrir ce lien. Le lien a été copié.</string>
+    <string name="partage_titre">Partager l’application</string>
+    <string name="partage_texte">Radio Breslev Côte d’Ivoire : ouvrez ce fichier pour installer l’application.</string>
+    <string name="partage_impossible">Aucune application disponible pour partager</string>
+</resources>

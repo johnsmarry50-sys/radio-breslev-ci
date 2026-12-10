@@ -49,7 +49,7 @@ object Wellness {
         lastTotal = sp.getFloat("pasTotal", -1f)
     }
 
-    fun setSleepRadio(minutes: Int) { sleepRadio = minutes; sp.edit().putInt("dodoRadio", minutes).apply() }
+    fun updateSleepRadio(minutes: Int) { sleepRadio = minutes; sp.edit().putInt("dodoRadio", minutes).apply() }
 
     fun goToSleep() { sleepStart = System.currentTimeMillis(); sp.edit().putLong("dodo", sleepStart).apply() }
 
@@ -68,7 +68,7 @@ object Wellness {
 
     fun clearNights() { nights = emptyList(); sp.edit().putString("nuits", "[]").apply() }
 
-    fun setStepsOn(v: Boolean) { stepsOn = v; sp.edit().putBoolean("pasOn", v).apply() }
+    fun updateStepsOn(v: Boolean) { stepsOn = v; sp.edit().putBoolean("pasOn", v).apply() }
 
     /**
      * Total du capteur de pas (depuis le démarrage du téléphone) : les pas faits depuis la dernière lecture

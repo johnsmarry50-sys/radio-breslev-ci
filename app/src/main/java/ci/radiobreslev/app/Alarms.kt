@@ -73,14 +73,14 @@ object AlarmPrefs {
         days = if (d in days) days - d else days + d
         sp.edit().putString("d", days.sorted().joinToString(",")).apply()
     }
-    fun setRadio(v: Boolean) { radio = v; sp.edit().putBoolean("radio", v).apply() }
-    fun setRising(v: Boolean) { rising = v; sp.edit().putBoolean("rise", v).apply() }
+    fun updateRadio(v: Boolean) { radio = v; sp.edit().putBoolean("radio", v).apply() }
+    fun updateRising(v: Boolean) { rising = v; sp.edit().putBoolean("rise", v).apply() }
     fun setSnooze(at: Long) { snoozeAt = at; sp.edit().putLong("snooze", at).apply() }
     fun togglePrayer(k: String) {
         prayers = if (k in prayers) prayers - k else prayers + k
         sp.edit().putString("p", prayers.joinToString(",")).apply()
     }
-    fun setAdvance(v: Int) { advance = v; sp.edit().putInt("adv", v).apply() }
+    fun updateAdvance(v: Int) { advance = v; sp.edit().putInt("adv", v).apply() }
 }
 
 /** Programmation des alarmes du téléphone : réveil radio et rappels de prière. */

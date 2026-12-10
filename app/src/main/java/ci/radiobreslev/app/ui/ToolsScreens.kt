@@ -194,9 +194,9 @@ fun WakeSettingsScreen(nav: Nav) {
                 Segmented(
                     listOf("radio" to "La radio en direct", "tone" to "La sonnerie"),
                     selected = if (AlarmPrefs.radio) "radio" else "tone",
-                    onSelect = { AlarmPrefs.setRadio(it == "radio") },
+                    onSelect = { AlarmPrefs.updateRadio(it == "radio") },
                 )
-                SwitchRow("Son qui monte doucement", "Pendant 30 secondes", AlarmPrefs.rising) { AlarmPrefs.setRising(it) }
+                SwitchRow("Son qui monte doucement", "Pendant 30 secondes", AlarmPrefs.rising) { AlarmPrefs.updateRising(it) }
                 Text(
                     if (next != null) "Prochain réveil : ${Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault()).format(wakeFmt)}" else "Réveil désactivé",
                     color = if (next != null) C.Gold else C.Muted, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp),
@@ -264,7 +264,7 @@ fun WakeSettingsScreen(nav: Nav) {
                 Text("Prévenir", color = C.Muted, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 10.dp))
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(0 to "À l’heure", 5 to "5 min", 10 to "10 min", 15 to "15 min", 30 to "30 min").forEach { (v, l) ->
-                        ChoiceChip(l, AlarmPrefs.advance == v, Modifier.weight(1f)) { AlarmPrefs.setAdvance(v); Alarms.schedulePrayers(context) }
+                        ChoiceChip(l, AlarmPrefs.advance == v, Modifier.weight(1f)) { AlarmPrefs.updateAdvance(v); Alarms.schedulePrayers(context) }
                     }
                 }
                 Text(
@@ -315,7 +315,7 @@ fun SleepScreen(hub: PlayerHub, nav: Nav) {
             item {
                 ChipRow {
                     listOf(0 to "Sans radio", 15 to "15 min", 30 to "30 min", 45 to "45 min", 60 to "1 heure", 90 to "1 h 30").forEach { (v, l) ->
-                        ChoiceChip(l, Wellness.sleepRadio == v) { Wellness.setSleepRadio(v) }
+                        ChoiceChip(l, Wellness.sleepRadio == v) { Wellness.updateSleepRadio(v) }
                     }
                 }
             }
@@ -445,7 +445,7 @@ private fun PedometerCard() {
     var granted by remember { mutableStateOf(!needs || hasPermission(context, Manifest.permission.ACTIVITY_RECOGNITION)) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
-        if (ok) Wellness.setStepsOn(true)
+        if (ok) Wellness.updateStepsOn(true)
     }
     val active = sensor != null && granted && Wellness.stepsOn
     if (active) {
@@ -472,7 +472,7 @@ private fun PedometerCard() {
                     color = C.Muted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp),
                 )
                 GoldButton("Activer le podomètre") {
-                    if (!granted) launcher.launch(Manifest.permission.ACTIVITY_RECOGNITION) else Wellness.setStepsOn(true)
+                    if (!granted) launcher.launch(Manifest.permission.ACTIVITY_RECOGNITION) else Wellness.updateStepsOn(true)
                 }
             }
             else -> {
